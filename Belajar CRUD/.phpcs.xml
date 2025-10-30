@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<ruleset name="Belajar CRUD Coding Standard">
+  <description>PSR-12 with some practical excludes.</description>
+  <rule ref="PSR12"/>
+  <file>.</file>
+  <exclude-pattern>vendor/*</exclude-pattern>
+  <exclude-pattern>node_modules/*</exclude-pattern>
+  <arg name="extensions" value="php"/>
+  <arg name="colors"/>
+</ruleset>
+

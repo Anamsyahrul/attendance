@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Browser JavaScript Response Handling</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .result { margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h2>Test Browser JavaScript Response Handling</h2>
+    
+    <div id="result"></div>
+    
+    <script>
+        function addResult(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `result ${type}`;
+            div.innerHTML = message;
+            document.getElementById('result').appendChild(div);
+        }
+
+        // Test 1: Test API get_logo.php
+        addResult('<h3>1. Testing API get_logo.php...</h3>', 'info');
+        console.log('Testing API get_logo.php...');
+        
+        fetch('api/get_logo.php')
+            .then(response => {
+                console.log('Response status:', response.status);
+                console.log('Response ok:', response.ok);
+                console.log('Response headers:', response.headers);
+                
+                addResult(`<strong>Response Status:</strong> ${response.status}<br><strong>Response OK:</strong> ${response.ok}`, 'info');
+                
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status + ': ' + response.statusText);
+                }
+                return response.text(); // Get as text first
+            })
+            .then(text => {
+                console.log('Response text:', text);
+                console.log('Response text length:', text.length);
+                console.log('Response text starts with <:', text.startsWith('<'));
+                
+                addResult(`<strong>Response Text:</strong> ${text}<br><strong>Length:</strong> ${text.length}<br><strong>Starts with &lt;:</strong> ${text.startsWith('<')}`, 'info');
+                
+                try {
+                    const data = JSON.parse(text);
+                    console.log('JSON parse success:', data);
+                    addResult(`<strong>✅ get_logo.php: JSON valid</strong><br><pre>${JSON.stringify(data, null, 2)}</pre>`, 'success');
+                } catch (e) {
+                    console.error('JSON Parse Error:', e);
+                    console.error('Response Text:', text);
+                    addResult(`<strong>❌ get_logo.php: JSON parse error</strong><br><strong>Error:</strong> ${e.message}<br><strong>Response:</strong> <pre>${text}</pre>`, 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Fetch Error:', error);
+                addResult(`<strong>❌ get_logo.php: Fetch error</strong><br><strong>Error:</strong> ${error.message}`, 'error');
+            });
+
+        // Test 2: Test API upload_logo.php
+        addResult('<h3>2. Testing API upload_logo.php...</h3>', 'info');
+        console.log('Testing API upload_logo.php...');
+        
+        fetch('api/upload_logo.php', {
+            method: 'POST',
+            body: new FormData()
+        })
+            .then(response => {
+                console.log('Response status:', response.status);
+                console.log('Response ok:', response.ok);
+                console.log('Response headers:', response.headers);
+                
+                addResult(`<strong>Response Status:</strong> ${response.status}<br><strong>Response OK:</strong> ${response.ok}`, 'info');
+                
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status + ': ' + response.statusText);
+                }
+                return response.text(); // Get as text first
+            })
+            .then(text => {
+                console.log('Response text:', text);
+                console.log('Response text length:', text.length);
+                console.log('Response text starts with <:', text.startsWith('<'));
+                
+                addResult(`<strong>Response Text:</strong> ${text}<br><strong>Length:</strong> ${text.length}<br><strong>Starts with &lt;:</strong> ${text.startsWith('<')}`, 'info');
+                
+                try {
+                    const data = JSON.parse(text);
+                    console.log('JSON parse success:', data);
+                    addResult(`<strong>✅ upload_logo.php: JSON valid</strong><br><pre>${JSON.stringify(data, null, 2)}</pre>`, 'success');
+                } catch (e) {
+                    console.error('JSON Parse Error:', e);
+                    console.error('Response Text:', text);
+                    addResult(`<strong>❌ upload_logo.php: JSON parse error</strong><br><strong>Error:</strong> ${e.message}<br><strong>Response:</strong> <pre>${text}</pre>`, 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Fetch Error:', error);
+                addResult(`<strong>❌ upload_logo.php: Fetch error</strong><br><strong>Error:</strong> ${error.message}`, 'error');
+            });
+
+        // Test 3: Test API delete_logo.php
+        addResult('<h3>3. Testing API delete_logo.php...</h3>', 'info');
+        console.log('Testing API delete_logo.php...');
+        
+        fetch('api/delete_logo.php', {
+            method: 'POST'
+        })
+            .then(response => {
+                console.log('Response status:', response.status);
+                console.log('Response ok:', response.ok);
+                console.log('Response headers:', response.headers);
+                
+                addResult(`<strong>Response Status:</strong> ${response.status}<br><strong>Response OK:</strong> ${response.ok}`, 'info');
+                
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status + ': ' + response.statusText);
+                }
+                return response.text(); // Get as text first
+            })
+            .then(text => {
+                console.log('Response text:', text);
+                console.log('Response text length:', text.length);
+                console.log('Response text starts with <:', text.startsWith('<'));
+                
+                addResult(`<strong>Response Text:</strong> ${text}<br><strong>Length:</strong> ${text.length}<br><strong>Starts with &lt;:</strong> ${text.startsWith('<')}`, 'info');
+                
+                try {
+                    const data = JSON.parse(text);
+                    console.log('JSON parse success:', data);
+                    addResult(`<strong>✅ delete_logo.php: JSON valid</strong><br><pre>${JSON.stringify(data, null, 2)}</pre>`, 'success');
+                } catch (e) {
+                    console.error('JSON Parse Error:', e);
+                    console.error('Response Text:', text);
+                    addResult(`<strong>❌ delete_logo.php: JSON parse error</strong><br><strong>Error:</strong> ${e.message}<br><strong>Response:</strong> <pre>${text}</pre>`, 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Fetch Error:', error);
+                addResult(`<strong>❌ delete_logo.php: Fetch error</strong><br><strong>Error:</strong> ${error.message}`, 'error');
+            });
+    </script>
+</body>
+</html>

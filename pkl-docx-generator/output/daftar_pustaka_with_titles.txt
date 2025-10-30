@@ -1,0 +1,30 @@
+1. RFC 2104: HMAC: Keyed-Hashing for Message Authentication. — [tanpa tautan]
+2. OWASP Cheat Sheet — SQL Injection Prevention. — https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+3. RFC 5905 — Network Time Protocol Version 4. — https://www.rfc-editor.org/rfc/rfc5905
+4. RFC 6585 — Additional HTTP Status Codes (429 Too Many Requests). — https://www.rfc-editor.org/rfc/rfc6585
+5. OWASP Cheat Sheet — Authentication. — https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+6. OWASP Cheat Sheet — Session Management. — https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+7. OWASP API Security Top 10 (2023). — https://owasp.org/API-Security/
+8. NIST SP 800‑63B: Authentication and Lifecycle Management. — https://pages.nist.gov/800-63-3/sp800-63b.html
+9. ESP32 Arduino Core & MFRC522 Library Docs. — [tanpa tautan]
+10. MySQL 8.0 Reference Manual — Prepared Statements. — https://dev.mysql.com/doc/refman/8.0/en/sql-prepared-statements.html
+11. PHP Manual — password_hash. — https://www.php.net/password_hash
+12. Chart.js Documentation. — https://www.chartjs.org/docs/latest/
+13. Bootstrap 5 Documentation. — https://getbootstrap.com/docs/5.3/getting-started/introduction/
+14. ISO/IEC 14443 (MIFARE) overview. — https://en.wikipedia.org/wiki/MIFARE
+15. NXP MIFARE Classic 1K Datasheet. — https://www.nxp.com/docs/en/data-sheet/MF1S50YYX_V1.pdf
+16. OMG UML 2.5.1 Specification. — https://www.omg.org/spec/UML/2.5.1/
+17. Chen, P. P. (1976). The Entity‑Relationship Model—Toward a Unified View of Data. Communications of the ACM. — [tanpa tautan]
+18. IJCRT (2024) — RFID Based Smart Attendance System. — https://ijcrt.org/papers/IJCRT24A5242.pdf
+19. BOHR Journals (2023) — An RFID‑based Smart School Attendance and Monitoring System. — https://www.bohrpub.com/article/BIJCICN-20231106.pdf
+20. arXiv (2023) — IoT Based Smart Attendance System Using RFID: A Systematic Literature Review. — https://arxiv.org/pdf/2308.02591
+21. IJRPR (2025) — Attendance System Using RFID. — https://ijrpr.com/uploads/V6ISSUE6/IJRPR48123.pdf
+22. ResearchGate — Student Attendance Using RFID System (preprint). — https://www.researchgate.net/publication/348163330_STUDENT_ATTENDANCE_USING_RFID_SYSTEM
+23. Evolusi — Jurnal Sains & Manajemen (BSI): Sistem Absensi Pegawai Berbasis RFID. — https://ejournal.bsi.ac.id/ejurnal/index.php/evolusi/article/view/16592
+24. Jurnal Teknologi Informasi (UTU): Rancang Bangun Sistem Absensi Karyawan Menggunakan RFID. — https://jurnal.utu.ac.id/JTI/article/download/11085/5106
+25. Perpustakaan UI — Sistem Absensi Menggunakan Teknologi RFID (TA). — https://lib.ui.ac.id/file?file=digital/old15/126623-R0308116.pdf
+26. PT Dieng Cyber Indonesia — Beranda. — https://diengcyber.com/
+27. PT Dieng Cyber Indonesia — Sekilas Tentang Kami. — https://diengcyber.com/profil/
+28. PT Dieng Cyber Indonesia — Kontak & Alamat. — https://diengcyber.com/kontak/
+29. YouTube — DIENG CYBER (@diengcyber). — https://www.youtube.com/@diengcyber
+30. Google Play — DIENG CYBER App. — https://play.google.com/store/apps/details?id=com.diengcyber.office

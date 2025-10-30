@@ -1,0 +1,272 @@
+{
+  // ===== PHP SNIPPETS =====
+  "PHP Basic Template": {
+    "prefix": "phpbasic",
+    "body": [
+      "<?php",
+      "",
+      "$1",
+      "",
+      "?>"
+    ],
+    "description": "Template PHP dasar"
+  },
+  
+  "PHP Class": {
+    "prefix": "phpclass",
+    "body": [
+      "<?php",
+      "",
+      "class ${1:ClassName}",
+      "{",
+      "    public function __construct()",
+      "    {",
+      "        $2",
+      "    }",
+      "}",
+      "",
+      "?>"
+    ],
+    "description": "Template class PHP"
+  },
+  
+  "PHP Function": {
+    "prefix": "phpfunc",
+    "body": [
+      "function ${1:functionName}($2)",
+      "{",
+      "    $3",
+      "}"
+    ],
+    "description": "Function PHP"
+  },
+  
+  "PHP Echo": {
+    "prefix": "echo",
+    "body": [
+      "echo \"$1\";"
+    ],
+    "description": "Echo statement"
+  },
+  
+  "PHP Variable": {
+    "prefix": "var",
+    "body": [
+      "$$1 = $2;"
+    ],
+    "description": "Variable assignment"
+  },
+  
+  "PHP Array": {
+    "prefix": "arr",
+    "body": [
+      "$$1 = [$2];"
+    ],
+    "description": "Array declaration"
+  },
+  
+  "PHP Foreach": {
+    "prefix": "foreach",
+    "body": [
+      "foreach ($$1 as $$2) {",
+      "    $3",
+      "}"
+    ],
+    "description": "Foreach loop"
+  },
+  
+  "PHP If Statement": {
+    "prefix": "if",
+    "body": [
+      "if ($1) {",
+      "    $2",
+      "}"
+    ],
+    "description": "If statement"
+  },
+  
+  // ===== HTML SNIPPETS =====
+  "HTML5 Template": {
+    "prefix": "html5",
+    "body": [
+      "<!DOCTYPE html>",
+      "<html lang=\"id\">",
+      "<head>",
+      "    <meta charset=\"UTF-8\">",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "    <title>${1:Document}</title>",
+      "    <link rel=\"stylesheet\" href=\"${2:style.css}\">",
+      "</head>",
+      "<body>",
+      "    $3",
+      "    <script src=\"${4:script.js}\"></script>",
+      "</body>",
+      "</html>"
+    ],
+    "description": "Template HTML5 lengkap"
+  },
+  
+  "Bootstrap Container": {
+    "prefix": "bscontainer",
+    "body": [
+      "<div class=\"container\">",
+      "    $1",
+      "</div>"
+    ],
+    "description": "Bootstrap container"
+  },
+  
+  "Bootstrap Row": {
+    "prefix": "bsrow",
+    "body": [
+      "<div class=\"row\">",
+      "    <div class=\"col-md-${1:12}\">",
+      "        $2",
+      "    </div>",
+      "</div>"
+    ],
+    "description": "Bootstrap row with column"
+  },
+  
+  "Bootstrap Card": {
+    "prefix": "bscard",
+    "body": [
+      "<div class=\"card\">",
+      "    <div class=\"card-header\">",
+      "        ${1:Header}",
+      "    </div>",
+      "    <div class=\"card-body\">",
+      "        $2",
+      "    </div>",
+      "</div>"
+    ],
+    "description": "Bootstrap card"
+  },
+  
+  // ===== DATABASE/SQL SNIPPETS =====
+  "PHP MySQL Connect": {
+    "prefix": "phpdbconnect",
+    "body": [
+      "<?php",
+      "$$1 = mysqli_connect(",
+      "    '${2:localhost}',",
+      "    '${3:username}',",
+      "    '${4:password}',",
+      "    '${5:database}'",
+      ");",
+      "",
+      "if (!$$1) {",
+      "    die('Connection failed: ' . mysqli_connect_error());",
+      "}",
+      "?>"
+    ],
+    "description": "MySQL connection"
+  },
+  
+  "PHP MySQL Query": {
+    "prefix": "phpquery",
+    "body": [
+      "$$1 = mysqli_query($$conn, \"$2\");",
+      "",
+      "if ($$1) {",
+      "    $3",
+      "} else {",
+      "    echo 'Error: ' . mysqli_error($$conn);",
+      "}"
+    ],
+    "description": "MySQL query"
+  },
+  
+  "SQL Select": {
+    "prefix": "sqlselect",
+    "body": [
+      "SELECT $1 FROM ${2:table} WHERE ${3:condition}"
+    ],
+    "description": "SQL SELECT statement"
+  },
+  
+  "SQL Insert": {
+    "prefix": "sqlinsert",
+    "body": [
+      "INSERT INTO ${1:table} (${2:columns}) VALUES (${3:values})"
+    ],
+    "description": "SQL INSERT statement"
+  },
+  
+  "SQL Update": {
+    "prefix": "sqlupdate",
+    "body": [
+      "UPDATE ${1:table} SET ${2:column} = ${3:value} WHERE ${4:condition}"
+    ],
+    "description": "SQL UPDATE statement"
+  },
+  
+  "SQL Delete": {
+    "prefix": "sqldelete",
+    "body": [
+      "DELETE FROM ${1:table} WHERE ${2:condition}"
+    ],
+    "description": "SQL DELETE statement"
+  },
+  
+  // ===== FORM SNIPPETS =====
+  "HTML Form": {
+    "prefix": "form",
+    "body": [
+      "<form action=\"${1:submit.php}\" method=\"${2:POST}\">",
+      "    $3",
+      "    <button type=\"submit\" class=\"btn btn-primary\">Submit</button>",
+      "</form>"
+    ],
+    "description": "HTML form"
+  },
+  
+  "Form Input": {
+    "prefix": "input",
+    "body": [
+      "<div class=\"form-group\">",
+      "    <label for=\"${1:inputId}\">${2:Label}</label>",
+      "    <input type=\"${3:text}\" class=\"form-control\" id=\"$1\" name=\"${4:inputName}\" placeholder=\"${5:}\">",
+      "</div>"
+    ],
+    "description": "Form input with Bootstrap"
+  },
+  
+  "Form Select": {
+    "prefix": "select",
+    "body": [
+      "<div class=\"form-group\">",
+      "    <label for=\"${1:selectId}\">${2:Label}</label>",
+      "    <select class=\"form-control\" id=\"$1\" name=\"${3:selectName}\">",
+      "        <option value=\"\">-- Pilih ${4:Option} --</option>",
+      "        $5",
+      "    </select>",
+      "</div>"
+    ],
+    "description": "Form select dropdown"
+  },
+  
+  // ===== COMMENT SNIPPETS =====
+  "PHP Doc Comment": {
+    "prefix": "phpdoc",
+    "body": [
+      "/**",
+      " * ${1:Description}",
+      " *",
+      " * @param ${2:type} $$${3:param}",
+      " * @return ${4:type}",
+      " */"
+    ],
+    "description": "PHP documentation comment"
+  },
+  
+  "Section Comment": {
+    "prefix": "section",
+    "body": [
+      "// ==========================================",
+      "// ${1:SECTION NAME}",
+      "// =========================================="
+    ],
+    "description": "Section divider comment"
+  }
+}

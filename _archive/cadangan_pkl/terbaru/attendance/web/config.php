@@ -1,0 +1,22 @@
+<?php
+return array (
+  'DB_HOST' => '127.0.0.1',
+  'DB_NAME' => 'attendance',
+  'DB_USER' => 'root',
+  'DB_PASS' => '',
+  'APP_TZ' => 'Asia/Jakarta',
+  'SCHOOL_START' => '07:15',
+  'SCHOOL_END' => '15:00',
+  'SCHOOL_NAME' => 'SMA Peradaban Bumiayu',
+  'SCHOOL_ADDRESS' => '',
+  'SCHOOL_PHONE' => '',
+  'SCHOOL_EMAIL' => '',
+  'SCHOOL_WEBSITE' => '',
+  'SCHOOL_MOTTO' => '',
+  'REQUIRE_CHECKOUT' => false,
+  'SCHOOL_SKIP_WEEKENDS' => false,
+  'HOLIDAYS' => '',
+  'ADMIN_USER' => 'admin',
+  'ADMIN_PASS' => 'admin',
+  'WEEKLY_OFF_DAYS' => '',
+);

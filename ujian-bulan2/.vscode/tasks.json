@@ -1,0 +1,55 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Laragon: Add Site (HTTP)",
+      "type": "shell",
+      "command": "pwsh",
+      "args": ["-NoProfile","-ExecutionPolicy","Bypass","-File","tools/setup-site.ps1"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Laragon: Add Site (SSL)",
+      "type": "shell",
+      "command": "pwsh",
+      "args": ["-NoProfile","-ExecutionPolicy","Bypass","-File","tools/setup-site.ps1","-SSL"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Laragon: Create DB",
+      "type": "shell",
+      "command": "pwsh",
+      "args": ["-NoProfile","-ExecutionPolicy","Bypass","-File","tools/create-db.ps1"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Laragon: Open Site",
+      "type": "shell",
+      "command": "cmd",
+      "args": ["/c","start","http://ujian-bulan2.test"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Taskbar: Apply Minimal Dark",
+      "type": "shell",
+      "command": "pwsh",
+      "args": [
+        "-NoProfile","-ExecutionPolicy","Bypass",
+        "-File","tools/tweak-taskbar.ps1",
+        "-Apply","-Small","-Center","-ShowSeconds","-NeverCombine","-HideClutter"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Taskbar: Revert from Backup",
+      "type": "shell",
+      "command": "pwsh",
+      "args": [
+        "-NoProfile","-ExecutionPolicy","Bypass",
+        "-File","tools/tweak-taskbar.ps1",
+        "-Revert"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

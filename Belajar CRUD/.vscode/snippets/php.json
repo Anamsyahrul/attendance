@@ -1,0 +1,48 @@
+{
+  "Dump and die": {
+    "prefix": "dd",
+    "body": [
+      "echo '<pre>';",
+      "var_dump(${1:var});",
+      "echo '</pre>';",
+      "die;"
+    ],
+    "description": "Quick var_dump and die"
+  },
+  "Function": {
+    "prefix": "fn",
+    "body": [
+      "/**",
+      " * ${1:Description}",
+      " * @param ${2:mixed} $${3:arg}",
+      " * @return ${4:void}",
+      " */",
+      "function ${5:name}(${2:mixed} $${3:arg}): ${4:void} {",
+      "    ${0:// code}",
+      "}"
+    ],
+    "description": "Function skeleton with PHPDoc"
+  },
+  "Class": {
+    "prefix": "class",
+    "body": [
+      "<?php",
+      "declare(strict_types=1);",
+      "",
+      "namespace ${1:App};",
+      "",
+      "/**",
+      " * ${2:Class description}",
+      " */",
+      "class ${3:MyClass}",
+      "{",
+      "    public function __construct()",
+      "    {",
+      "        ${0:// init}",
+      "    }",
+      "}"
+    ],
+    "description": "PHP class skeleton"
+  }
+}
+

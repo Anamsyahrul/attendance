@@ -1,0 +1,15 @@
+[
+  { "key": "alt+shift+z", "command": "workbench.action.toggleZenMode" },
+  { "key": "alt+shift+c", "command": "workbench.action.toggleCenteredLayout" },
+  { "key": "alt+shift+s", "command": "workbench.action.toggleSidebarPosition" },
+  { "key": "alt+shift+p", "command": "workbench.action.positionPanelRight" },
+  { "key": "alt+shift+b", "command": "workbench.action.positionPanelBottom" },
+  { "key": "alt+shift+1", "command": "workbench.action.splitEditorDown" },
+  { "key": "alt+shift+2", "command": "workbench.action.splitEditorRight" },
+  { "key": "alt+shift+t", "command": "workbench.action.terminal.toggleTerminal" },
+  { "key": "alt+shift+j", "command": "workbench.action.terminal.moveToEditor" },
+  { "key": "alt+shift+k", "command": "workbench.action.terminal.moveToPanel" },
+  { "key": "alt+shift+e", "command": "workbench.view.explorer" },
+  { "key": "alt+shift+g", "command": "workbench.view.scm" },
+  { "key": "alt+shift+f", "command": "editor.action.formatDocument" }
+]

@@ -1,0 +1,170 @@
+{
+  // ===== TEMA SANGAR 🔥💀 =====
+  // Copy isi file ini ke settings.json Anda untuk tampilan ULTRA SANGAR!
+
+  // ===== TEMA & WARNA CUSTOM =====
+  "workbench.colorTheme": "Dracula Theme",
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.productIconTheme": "macos-modern",
+
+  // ===== FONT SANGAR - CYBERPUNK STYLE =====
+  "editor.fontSize": 15,
+  "editor.fontFamily": "'Cascadia Code', 'Fira Code', 'JetBrains Mono', Consolas, monospace",
+  "editor.fontLigatures": true,
+  "editor.fontWeight": "500",
+  "editor.lineHeight": 24,
+  "editor.letterSpacing": 0.8,
+
+  // ===== CURSOR - GLOW EFFECT =====
+  "editor.cursorStyle": "line",
+  "editor.cursorWidth": 3,
+  "editor.cursorBlinking": "smooth",
+  "editor.cursorSmoothCaretAnimation": "on",
+
+  // ===== GLOW & EFFECTS =====
+  "editor.renderLineHighlight": "all",
+  "editor.renderWhitespace": "none",
+  "editor.smoothScrolling": true,
+  "workbench.list.smoothScrolling": true,
+  "terminal.integrated.smoothScrolling": true,
+
+  // ===== MINIMAP - CYBERPUNK MODE =====
+  "editor.minimap.enabled": true,
+  "editor.minimap.renderCharacters": false,
+  "editor.minimap.showSlider": "always",
+  "editor.minimap.side": "right",
+  "editor.minimap.maxColumn": 200,
+  "editor.minimap.scale": 2,
+
+  // ===== BRACKET PAIR - RAINBOW EXTREME =====
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.guides.bracketPairsHorizontal": "active",
+  "editor.guides.highlightActiveIndentation": true,
+
+  // ===== INDENT RAINBOW =====
+  "editor.guides.indentation": true,
+  "indentRainbow.colors": [
+    "rgba(0,255,136,0.1)",
+    "rgba(0,255,255,0.1)",
+    "rgba(255,0,255,0.1)",
+    "rgba(255,255,0,0.1)",
+    "rgba(255,0,102,0.1)",
+    "rgba(139,0,255,0.1)"
+  ],
+
+  // ===== TERMINAL - MATRIX STYLE =====
+  "terminal.integrated.fontSize": 14,
+  "terminal.integrated.fontFamily": "'Cascadia Code', 'Fira Code', Consolas",
+  "terminal.integrated.fontWeight": "500",
+  "terminal.integrated.cursorBlinking": true,
+  "terminal.integrated.cursorStyle": "line",
+  "terminal.integrated.cursorWidth": 2,
+  "terminal.integrated.letterSpacing": 0.5,
+
+  // ===== WINDOW - FULL DARK =====
+  "window.titleBarStyle": "custom",
+  "window.menuBarVisibility": "toggle",
+  "window.zoomLevel": 2,
+
+  // ===== BREADCRUMBS - NEON STYLE =====
+  "breadcrumbs.enabled": true,
+  "breadcrumbs.symbolPath": "on",
+
+  // ===== OUTROS - SANGAR TWEAKS =====
+  "workbench.startupEditor": "none",
+  "workbench.editor.tabCloseButton": "left",
+  "workbench.editor.highlightModifiedTabs": true,
+  "workbench.tree.indent": 20,
+  "workbench.tree.renderIndentGuides": "always",
+
+  // ===== ANIMATION & TRANSITIONS =====
+  "workbench.reduceMotion": "off",
+  "editor.stickyScroll.enabled": true,
+
+  // ===== ERROR LENS - INLINE ERRORS (Install extension) =====
+  "errorLens.enabled": true,
+  "errorLens.fontSize": "13",
+  "errorLens.fontWeight": "bold",
+  "errorLens.errorColor": "rgba(255,0,102,0.8)",
+  "errorLens.warningColor": "rgba(255,170,0,0.8)",
+  "errorLens.infoColor": "rgba(0,255,255,0.8)",
+
+  // ===== TODO HIGHLIGHT - NEON TODOS =====
+  "todohighlight.keywords": [
+    {
+      "text": "TODO:",
+      "color": "#000000",
+      "backgroundColor": "#00ff88",
+      "fontWeight": "bold"
+    },
+    {
+      "text": "FIXME:",
+      "color": "#ffffff",
+      "backgroundColor": "#ff0066",
+      "fontWeight": "bold"
+    },
+    {
+      "text": "HACK:",
+      "color": "#000000",
+      "backgroundColor": "#ffff00",
+      "fontWeight": "bold"
+    },
+    {
+      "text": "NOTE:",
+      "color": "#ffffff",
+      "backgroundColor": "#8b00ff",
+      "fontWeight": "bold"
+    }
+  ],
+
+  // ===== BETTER COMMENTS - CYBERPUNK COLORS =====
+  "better-comments.tags": [
+    {
+      "tag": "!",
+      "color": "#FF0066",
+      "strikethrough": false,
+      "underline": false,
+      "backgroundColor": "transparent",
+      "bold": true,
+      "italic": false
+    },
+    {
+      "tag": "?",
+      "color": "#00FFFF",
+      "strikethrough": false,
+      "underline": false,
+      "backgroundColor": "transparent",
+      "bold": false,
+      "italic": false
+    },
+    {
+      "tag": "//",
+      "color": "#666666",
+      "strikethrough": true,
+      "underline": false,
+      "backgroundColor": "transparent",
+      "bold": false,
+      "italic": false
+    },
+    {
+      "tag": "todo",
+      "color": "#00FF88",
+      "strikethrough": false,
+      "underline": false,
+      "backgroundColor": "transparent",
+      "bold": true,
+      "italic": false
+    },
+    {
+      "tag": "*",
+      "color": "#FFFF00",
+      "strikethrough": false,
+      "underline": false,
+      "backgroundColor": "transparent",
+      "bold": true,
+      "italic": false
+    }
+  ],
+  "workbench.editor.tabActionLocation": "left"
+}

@@ -1,0 +1,80 @@
+{
+  "PHP Function": {
+    "prefix": ["fn", "func"],
+    "body": [
+      "/**",
+      " * ${1:Description}",
+      " * @param ${2:mixed} \\${3:param}",
+      " * @return ${4:void}",
+      " */",
+      "function ${5:name}(${6:\\$${3:param}}): ${4:void} {",
+      "    ${0:// TODO}",
+      "}"
+    ],
+    "description": "Function with docblock and return type"
+  },
+  "Dump And Die": {
+    "prefix": ["dd", "dump"],
+    "body": [
+      "var_dump(${1:var});",
+      "die;${0}"
+    ],
+    "description": "Quick var_dump and die"
+  },
+  "Class Boilerplate": {
+    "prefix": ["cl", "class"],
+    "body": [
+      "class ${1:ClassName}",
+      "{",
+      "    public function __construct(${2})",
+      "    {",
+      "        ${0}",
+      "    }",
+      "}"
+    ],
+    "description": "Basic PHP class template"
+  },
+  "PDO Connect": {
+    "prefix": ["pdo", "pdo-connect"],
+    "body": [
+      "try {",
+      "    \\${1:pdo} = new PDO(\"mysql:host=${2:localhost};dbname=${3:db};charset=utf8mb4\", \"${4:user}\", \"${5:pass}\", [",
+      "        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,",
+      "        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC",
+      "    ]);",
+      "} catch (PDOException \\$e) {",
+      "    http_response_code(500);",
+      "    exit('DB Error: ' . \\$e->getMessage());",
+      "}"
+    ],
+    "description": "Quick PDO connection boilerplate"
+  },
+  "PDO Query": {
+    "prefix": ["pq", "pdo-query"],
+    "body": [
+      "\\$stmt = \\${1:pdo}->prepare(\"${2:SELECT * FROM table WHERE id = ?}\");",
+      "\\$stmt->execute([${3:id}]);",
+      "\\$rows = \\$stmt->fetchAll();",
+      "${0}"
+    ],
+    "description": "Prepared statement with fetchAll"
+  },
+  "Redirect": {
+    "prefix": ["redir", "redirect"],
+    "body": [
+      "header('Location: ${1:/index.php}');",
+      "http_response_code(${2:302});",
+      "exit;${0}"
+    ],
+    "description": "HTTP redirect"
+  },
+  "JSON Response": {
+    "prefix": ["json", "resjson"],
+    "body": [
+      "header('Content-Type: application/json');",
+      "echo json_encode(${1:data}, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);",
+      "exit;${0}"
+    ],
+    "description": "Quick JSON response"
+  }
+}

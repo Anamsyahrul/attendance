@@ -1,0 +1,119 @@
+{
+  "PDO Connection (Laragon)": {
+    "prefix": "crud-conn-pdo",
+    "description": "Template koneksi PDO untuk Laragon/MySQL",
+    "body": [
+      "<?php",
+      "$dbHost = '127.0.0.1';",
+      "$dbName = '${1:latihan_crud}';",
+      "$dbUser = 'root';",
+      "$dbPass = '';",
+      "$charset = 'utf8mb4';",
+      "",
+      "$dsn = \"mysql:host={$dbHost};dbname={$dbName};charset={$charset}\";",
+      "$options = [",
+      "    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,",
+      "    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,",
+      "    PDO::ATTR_EMULATE_PREPARES => false,",
+      "];",
+      "",
+      "try {",
+      "    $pdo = new PDO($dsn, $dbUser, $dbPass, $options);",
+      "} catch (PDOException $e) {",
+      "    http_response_code(500);",
+      "    echo 'Koneksi database gagal: ' . htmlspecialchars($e->getMessage());",
+      "    exit;",
+      "}",
+      "",
+      "function e($v){ return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }",
+      "?>"
+    ]
+  },
+  "CRUD: List Rows (PDO)": {
+    "prefix": "crud-list",
+    "body": [
+      "<?php",
+      "$stmt = $pdo->query('SELECT * FROM ${1:items} ORDER BY ${2:id} DESC');",
+      "$rows = $stmt->fetchAll();",
+      "?>",
+      "<table>",
+      "  <thead>",
+      "    <tr>",
+      "      <th>${2:id/(.*)/${1:ID}/}</th>",
+      "      <th>${3:Kolom1}</th>",
+      "      <th>${4:Kolom2}</th>",
+      "      <th>Aksi</th>",
+      "    </tr>",
+      "  </thead>",
+      "  <tbody>",
+      "  <?php foreach($rows as $r): ?>",
+      "    <tr>",
+      "      <td><?= e($r['${2:id}']) ?></td>",
+      "      <td><?= e($r['${5:kolom1}']) ?></td>",
+      "      <td><?= e($r['${6:kolom2}']) ?></td>",
+      "      <td>",
+      "        <a href=\"?action=edit&id=<?= e($r['${2:id}']) ?>\">Edit</a>",
+      "        <form method=\"post\" style=\"display:inline\" onsubmit=\"return confirm('Hapus?')\">",
+      "          <input type=\"hidden\" name=\"_action\" value=\"delete\">",
+      "          <input type=\"hidden\" name=\"id\" value=\"<?= e($r['${2:id}']) ?>\">",
+      "          <button type=\"submit\">Hapus</button>",
+      "        </form>",
+      "      </td>",
+      "    </tr>",
+      "  <?php endforeach; ?>",
+      "  </tbody>",
+      "</table>"
+    ]
+  },
+  "CRUD: Insert (PDO prepared)": {
+    "prefix": "crud-insert",
+    "body": [
+      "<?php",
+      "$sql = 'INSERT INTO ${1:items} (${2:col1}, ${3:col2}) VALUES (:${2:col1}, :${3:col2})';",
+      "$stmt = $pdo->prepare($sql);",
+      "$stmt->bindValue(':${2:col1}', \\${4:val1});",
+      "$stmt->bindValue(':${3:col2}', \\${5:val2});",
+      "$stmt->execute();",
+      "?>"
+    ]
+  },
+  "CRUD: Update (PDO prepared)": {
+    "prefix": "crud-update",
+    "body": [
+      "<?php",
+      "$sql = 'UPDATE ${1:items} SET ${2:col1} = :${2:col1}, ${3:col2} = :${3:col2} WHERE ${4:id} = :id';",
+      "$stmt = $pdo->prepare($sql);",
+      "$stmt->bindValue(':${2:col1}', \\${5:val1});",
+      "$stmt->bindValue(':${3:col2}', \\${6:val2});",
+      "$stmt->bindValue(':id', (int) \\${7:id});",
+      "$stmt->execute();",
+      "?>"
+    ]
+  },
+  "CRUD: Delete (PDO prepared)": {
+    "prefix": "crud-delete",
+    "body": [
+      "<?php",
+      "$stmt = $pdo->prepare('DELETE FROM ${1:items} WHERE ${2:id} = :id');",
+      "$stmt->bindValue(':id', (int) \\${3:id});",
+      "$stmt->execute();",
+      "?>"
+    ]
+  },
+  "CRUD: HTML Form": {
+    "prefix": "crud-form",
+    "body": [
+      "<form method=\"post\">",
+      "  <div>",
+      "    <label>${1:Nama}</label>",
+      "    <input type=\"text\" name=\"${2:name}\" value=\"<?= e($${3:data}['${2:name}'] ?? '') ?>\">",
+      "  </div>",
+      "  <div>",
+      "    <label>${4:Deskripsi}</label>",
+      "    <textarea name=\"${5:description}\"><?= e($${3:data}['${5:description}'] ?? '') ?></textarea>",
+      "  </div>",
+      "  <button type=\"submit\">Simpan</button>",
+      "</form>"
+    ]
+  }
+}

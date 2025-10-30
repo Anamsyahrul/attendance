@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Open in browser",
+      "type": "shell",
+      "command": "start http://localhost/Belajar%20CRUD",
+      "problemMatcher": []
+    },
+    {
+      "label": "Composer install",
+      "type": "shell",
+      "command": "composer install",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "PHPCS (PSR12)",
+      "type": "shell",
+      "command": "vendor\\bin\\phpcs.bat --standard=PSR12 --colors --extensions=php .",
+      "problemMatcher": []
+    },
+    {
+      "label": "Fix with PHP CS Fixer",
+      "type": "shell",
+      "command": "vendor\\bin\\php-cs-fixer.bat fix --allow-risky=yes",
+      "problemMatcher": []
+    }
+  ]
+}

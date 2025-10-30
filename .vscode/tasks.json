@@ -1,0 +1,58 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start PHP Server",
+      "type": "shell",
+      "command": "php -S localhost:8000",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Check PHP Syntax",
+      "type": "shell",
+      "command": "php -l ${file}",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Open in Browser",
+      "type": "shell",
+      "command": "start http://localhost:8000/${relativeFile}",
+      "windows": {
+        "command": "start http://localhost:8000/${relativeFile}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Composer Install",
+      "type": "shell",
+      "command": "composer install",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Composer Update",
+      "type": "shell",
+      "command": "composer update",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    }
+  ]
+}

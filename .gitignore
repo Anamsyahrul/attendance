@@ -1,0 +1,6 @@
+vendor/
+node_modules/
+web/uploads/
+web/error.log
+*.log
+.DS_Store

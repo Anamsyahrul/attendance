@@ -1,0 +1,1525 @@
+LAPORAN PRAKTIK KERJA LAPANGAN (PKL)
+
+   PERANCANGAN DAN IMPLEMENTASI SISTEM
+PRESENSI SISWA BERBASIS RFID TERINTEGRASI
+            DASHBOARD WEB
+                      HALAMAN JUDUL
+
+     LAPORAN PRAKTIK KERJA LAPANGAN (PKL)
+
+
+
+
+Diajukan untuk Memenuhi Salah Satu Syarat Menyelesaikan Pendidikan
+            pada Program Studi Sistem Informasi
+
+
+
+
+            Oleh: Nama: Syahrul Anam NIM : 42322006
+                    Tempat PKL: Dieng Cyber
+
+
+
+
+                           Tahun: 2025
+            HALAMAN PERSETUJUAN LAPORAN PRAKTIK KERJA
+                                   LAPANGAN
+
+Nama          : Syahrul Anam
+NIM           : 42322006
+Jurusan       : Sistem Informasi
+Judul PKL     : PERANCANGAN DAN IMPLEMENTASI SISTEM PRESENSI
+               SISWA BERBASIS RFID TERINTEGRASI DASHBOARD WEB
+               (STUDI KASUS: SMA PERADABAN BUMIAYU)
+       [Kota], [Tanggal Bulan Tahun] [[PANDUAN]]: Ketik nama kota dan
+tanggal lengkap (mis. Paguyangan, 01 Oktober 2025).
+       Menyetujui
+       Dosen Pembimbing
+       Mukrodin, M. Kom. NIDN. [[PANDUAN]]: Isi NIDN jika tersedia dari
+kampus.
+       Pembimbing Lapangan
+       [Nama Pembimbing Lapangan], [Jabatan] [[PANDUAN]]: Tulis nama dan
+jabatan pembimbing lapangan dari instansi PKL.
+       Mengetahui
+       Ketua Jurusan Sistem Informasi
+       Achmad Syauqi, M. Kom.        NIDN. [[PANDUAN]]: Isi NIDN Ketua
+Jurusan jika diperlukan.
+                       PERNYATAAN ORISINALITAS
+
+Saya menyatakan dengan penuh tanggung jawab bahwa, sejauh pengetahuan saya,
+laporan PKL ini tidak memuat karya ilmiah yang diajukan oleh orang lain dalam
+kegiatan akademik di perguruan tinggi. Selain itu, tidak ada karya atau pendapat
+yang telah ditulis atau diterbitkan oleh orang lain, kecuali secara jelas disebutkan
+dalam laporan ini dan tercantum dalam daftar pustaka. Segala sumber referensi
+yang digunakan telah saya sertakan dengan benar sesuai dengan kaidah penulisan
+yang berlaku.
+       [Kota], [Tanggal Bulan Tahun] [[PANDUAN]]: Contoh penulisan tanggal:
+Paguyangan, 01 Oktober 2025.
+       Syahrul Anam NIM 42322006
+                                    ABSTRAK
+
+Sistem Kehadiran RFID Enterprise adalah solusi presensi berbasis RFID yang
+terintegrasi   dengan   dashboard    web    untuk      lingkungan   sekolah.   Sistem
+menggabungkan perangkat ESP32 + RC522 untuk pencatatan kehadiran dan
+aplikasi web berbasis PHP–MySQL untuk pengelolaan data, pelaporan, dan
+notifikasi. Fitur utama meliputi autentikasi dengan rate limiting, role-based access
+control, audit log, notifikasi real-time, backup–restore, serta deteksi keterlambatan
+berbasis aturan (late threshold) dan kalender libur.
+        Metode pengembangan yang digunakan adalah prototipe (prototype)
+melalui tahapan komunikasi, perencanaan cepat, perancangan desain, pembuatan
+prototipe, serta pengujian dan umpan balik pengguna. Pengujian sistem mencakup
+Black Box Testing untuk memverifikasi fungsionalitas inti (login, ingest
+kehadiran, notifikasi, laporan) serta User Acceptance Testing (UAT) menggunakan
+kuesioner untuk menilai kesesuaian kebutuhan pengguna (admin/guru/orang tua).
+Hasil implementasi menunjukkan sistem berjalan stabil, data tersimpan akurat,
+dan antarmuka mudah digunakan. Sistem terbukti mengurangi kesalahan
+pencatatan manual dan mempercepat proses rekapitulasi kehadiran.
+        Kata kunci: RFID, ESP32, Presensi, PHP, MySQL, HMAC, Notifikasi
+                            KATA PENGANTAR
+
+Puji syukur penulis panjatkan ke hadirat Allah SWT atas limpahan rahmat, taufik,
+dan hidayah-Nya, sehingga kegiatan Praktik Kerja Lapangan (PKL) serta
+penyusunan laporan berjudul “Rancang Bangun Sistem Presensi Siswa Berbasis
+RFID dan Dashboard Web” dapat diselesaikan dengan baik. Laporan ini disusun
+sebagai bentuk pertanggungjawaban akademik atas proses analisis, perancangan,
+implementasi, dan pengujian sistem selama pelaksanaan PKL.
+       Ucapan terima kasih penulis sampaikan kepada Bapak/Ibu Dosen
+Pembimbing atas bimbingan dan arahannya, kepada Pembimbing Lapangan serta
+keluarga besar Dieng Cyber atas dukungan dan fasilitas yang diberikan, serta
+kepada rekan-rekan mahasiswa yang telah membantu dan memberi semangat
+selama proses ini.
+       PKL ini memberikan pengalaman nyata tentang bagaimana teknologi
+harus selaras dengan kebutuhan pengguna. Penulis belajar menyederhanakan
+kompleksitas sistem, menjaga keamanan, serta memastikan kemudahan
+penggunaan. Keberhasilan sistem tidak hanya ditentukan oleh kecanggihan
+teknologi, tetapi juga penerimaan dan manfaatnya bagi pengguna.
+        Laporan ini diharapkan bermanfaat sebagai dokumentasi teknis maupun
+referensi bagi pihak lain yang ingin mengembangkan sistem serupa. Penulis
+terbuka terhadap kritik dan saran demi penyempurnaan ke depannya. Semoga
+karya ini menjadi amal jariyah yang membawa manfaat bagi dunia pendidikan.
+
+
+
+
+                                                 Paguyangan, 13 Januari 2025
+
+
+
+
+                                                        Syahrul Anam
+                                                        NIM 42322006
+DAFTAR ISI
+                         DAFTAR GAMBAR
+
+   Diagram Alir Proses Presensi
+
+   ERD Sistem Kehadiran
+
+   Arsitektur Sistem & Topologi Jaringan
+
+    Gambar pendukung (placeholder, untuk DOCX):
+
+
+
+                           DAFTAR TABEL
+
+   Tabel Struktur Basis Data Utama
+
+   Tabel Spesifikasi Perangkat Keras
+
+   Tabel Kasus Uji Fungsional
+
+                        DAFTAR SINGKATAN
+
+   RFID: Radio Frequency Identification
+
+   ESP32: Mikrokontroler Wi-Fi/BLE
+
+   API: Application Programming Interface
+
+   HMAC: Hash-based Message Authentication Code
+
+   RBAC: Role-Based Access Control
+
+   UAT: User Acceptance Testing
+
+   TZ: Timezone
+                                  BAB I
+                              PENDAHULUAN
+
+1.1 LATAR BELAKANG
+Kehadiran merupakan indikator penting dalam administrasi pendidikan. Sistem
+absensi manual rentan kesalahan, memakan waktu saat rekapitulasi, dan rawan
+manipulasi. Perkembangan teknologi mendorong penerapan sistem modern yang
+otomatis, akurat, dan aman. Teknologi Radio Frequency Identification (RFID)
+memungkinkan pencatatan kehadiran tanpa kontak fisik: siswa menempelkan
+kartu ke reader, lalu data tercatat ke server secara real-time.
+       Untuk meningkatkan efektivitas, sistem diintegrasikan dengan dashboard
+web yang menyediakan pemantauan, pelaporan, notifikasi, serta mekanisme
+backup–restore. Berdasarkan kebutuhan tersebut, penulis mengembangkan Sistem
+Kehadiran RFID Enterprise yang memadukan perangkat ESP32 + RC522, API
+aman berbasis HMAC, basis data MySQL, serta antarmuka web responsif.
+       Di berbagai sekolah dan madrasah, praktik absensi masih mengandalkan
+tanda tangan pada lembar kehadiran atau pencatatan manual oleh petugas piket.
+Proses tersebut tidak hanya menyita waktu, namun juga menyulitkan saat
+dilakukan audit atau penelusuran riwayat kehadiran siswa. Pengarsipan fisik
+rentan hilang atau rusak, dan upaya digitalisasi ex-post (setelah kejadian) sering
+terlambat sehingga tidak berguna untuk pengambilan keputusan harian. Sistem
+absensi otomatis berbasis RFID berupaya menjawab persoalan ini dengan
+menghadirkan pencatatan instan, aman, serta dapat dipantau secara daring.
+       Kebutuhan akan transparansi dan akuntabilitas juga meningkat seiring
+dorongan tata kelola yang baik. Melalui audit log dan jejak aktivitas, sistem
+memungkinkan kepala sekolah dan wali kelas menilai kedisiplinan secara
+data-driven. Dari sisi orang tua, notifikasi perubahan status kehadiran membantu
+pemantauan lebih dini terhadap kebiasaan siswa, sehingga intervensi dapat
+dilakukan sebelum perilaku absen memburuk. Dengan demikian, manfaat yang
+diperoleh bukan hanya efisiensi operasional, tetapi juga pembinaan karakter
+kedisiplinan.
+       Secara teknis, adopsi RFID memberikan keuntungan kecepatan dan
+kemudahan saat puncak kedatangan. Dibandingkan scan QR atau input NIS secara
+manual, menempelkan kartu memungkinkan throughput siswa per menit yang
+lebih tinggi, sehingga antrean pintu masuk dapat diminimalkan. Integrasi
+perangkat, protokol komunikasi sederhana (JSON + HMAC), serta rancangan
+basis data yang terindeks memastikan sistem tetap responsif meskipun beban
+meningkat.
+       Sebagai penegasan, sistem yang dibahas pada laporan ini disusun sebagai
+studi kasus untuk lingkungan sekolah fiktif “SMA Peradaban Bumiayu”,
+sedangkan pelaksanaan Praktik Kerja Lapangan (PKL) dilakukan di instansi
+“Dieng Cyber” sebagai tempat magang/penugasan. Dengan demikian, seluruh
+skenario operasional, data contoh, dan kebijakan yang disajikan terkait SMA
+Peradaban Bumiayu bersifat simulasi/ilustratif untuk kepentingan akademik.
+       Di sisi lain, implementasi sistem kehadiran juga menuntut kepatuhan
+terhadap kebijakan sekolah, seperti perlakuan khusus pada hari libur, toleransi
+keterlambatan, dan pengelompokan kelas/ruang. Oleh karena itu, sistem dirancang
+fleksibel dengan parameter yang mudah diubah pada menu Pengaturan, termasuk
+jam mulai dan selesai sekolah, ambang keterlambatan, dan daftar tanggal libur.
+Fleksibilitas ini penting agar sistem mampu beradaptasi dengan dinamika
+kalender akademik tanpa memerlukan perubahan kode.
+
+1.2 BATASAN MASALAH
+      Fokus pada lingkungan sekolah dengan jam operasional terukur.
+
+      Media identifikasi menggunakan kartu RFID Mifare via RC522.
+
+      Koneksi perangkat dan server berada pada satu jaringan lokal
+       (LAN/Wi-Fi) saat sinkronisasi.
+
+      Tidak membahas integrasi pembayaran/presensi berbasis biometrik.
+
+1.3 PERUMUSAN MASALAH
+   1. Bagaimana merancang sistem absensi RFID yang terintegrasi dengan web
+       dashboard dan database MySQL?
+   2. Bagaimana memastikan keamanan data melalui autentikasi, otorisasi, audit
+       log, serta verifikasi HMAC antar perangkat–server?
+    3.   Bagaimana menyajikan laporan dan notifikasi real-time dengan performa
+         yang andal serta kemudahan pengoperasian?
+         Penjabaran rumusan di atas sebagai berikut. Pada butir pertama, tantangan
+utamanya adalah menyatukan tiga komponen: perangkat (ESP32 + RC522),
+layanan API yang aman dan reliabel, serta tampilan antarmuka yang mudah
+dipahami petugas. Pada butir kedua, masalah keamanan bukan hanya soal
+kredensial pengguna, melainkan juga integritas pesan dari perangkat agar payload
+tidak bisa dipalsukan atau diulang. Terakhir, butir ketiga menuntut rancangan
+laporan yang relevan bagi para pemangku kepentingan—mulai dari ringkasan
+harian hingga rekap bulanan—serta mekanisme notifikasi yang tidak mengganggu
+namun cukup informatif.
+
+1.4 TUJUAN
+1. Menghasilkan sistem absensi otomatis berbasis RFID dengan dashboard web
+    dan API aman.
+2. Mengimplementasikan fitur keamanan: rate limiting, remember me, RBAC,
+    audit logging, dan HMAC.
+3. Menyediakan laporan interaktif, ekspor PDF/CSV, serta notifikasi real-time.
+         Tujuan umum penelitian ini adalah menghadirkan sistem kehadiran yang
+praktis, akurat, dan transparan untuk lingkungan sekolah. Tujuan khususnya
+meliputi: (a) merancang arsitektur client–server yang sederhana namun aman; (b)
+memformulasikan aturan bisnis kehadiran (hadir/terlambat/bolos) yang adaptif
+terhadap kebijakan sekolah; (c) menerapkan strategi pengindeksan agar laporan
+tetap cepat meski data bertambah; dan (d) menyediakan dokumentasi dan
+pelatihan singkat agar adopsi berjalan mulus.
+
+1.5 MANFAAT PENELITIAN
+   Mengurangi human error dan mempercepat rekapitulasi kehadiran.
+
+   Meningkatkan transparansi dan akuntabilitas melalui audit log.
+
+   Memudahkan pemantauan oleh admin, guru, orang tua, dan siswa.
+
+   Menjamin kesinambungan data dengan fitur backup–restore.
+
+         Bagi admin, sistem memotong waktu rekap harian dan mengurangi
+pekerjaan administratif berulang. Bagi guru/wali kelas, laporan per kelas
+memberikan visibilitas cepat terhadap siswa berisiko (sering terlambat/absen).
+Bagi orang tua, notifikasi menjadi kanal komunikasi yang efektif—memberi
+sinyal awal saat kedisiplinan perlu diperbaiki. Bagi pengambil kebijakan, data
+agregat bulanan menjadi dasar evaluasi program pembiasaan dan penentuan
+kebijakan remedial kedisiplinan.
+
+1.12 SIGNIFIKANSI DAN KEASLIAN
+Signifikansi proyek ini terletak pada penerapan teknologi RFID yang
+diharmonisasikan dengan prosedur operasional sekolah, sehingga menghasilkan
+solusi yang bukan hanya “berjalan”, tetapi juga “bermanfaat” dalam konteks
+nyata. Keaslian proyek tercermin pada perumusan aturan bisnis yang spesifik (late
+threshold, daily limit, kalender libur) serta integrasi audit, notifikasi, dan backup
+dalam satu sistem terpadu yang mudah dioperasikan oleh pengguna non-teknis.
+
+1.6 METODOLOGI
+   Metode pengembangan prototipe: komunikasi kebutuhan, perencanaan cepat,
+    perancangan desain (arsitektur, ERD, UI), pembangunan prototipe, pengujian
+    dan umpan balik, penyempurnaan.
+
+   Studi literatur (RFID, keamanan web, perancangan basis data), observasi alur
+    absensi sekolah.
+
+   Pengujian: Black Box Testing (fungsional) dan User Acceptance Testing
+    (UAT) dengan kuesioner; ditambah uji keamanan (rate limiting, audit log)
+    dan uji performa (simulasi 100+ event).
+
+1.7 SISTEMATIKA PENULISAN
+Laporan disusun dalam lima bab: Pendahuluan; Landasan Teori; Analisis dan
+Perancangan; Implementasi dan Pengujian; Penutup; dilengkapi Daftar Pustaka
+dan Lampiran. Setiap bab dirancang agar mengalir secara logis dari identifikasi
+masalah    hingga   penarikan    kesimpulan,    sehingga    pembaca     memperoleh
+pemahaman yang utuh. Bab I memperkenalkan latar belakang, perumusan
+masalah, tujuan, manfaat, batasan, metodologi, serta sistematika penulisan. Bab II
+memaparkan teori-teori yang relevan sebagai landasan ilmiah. Bab III
+mendeskripsikan kebutuhan dan perancangan sistem secara menyeluruh. Bab IV
+membahas implementasi, skenario pengujian, serta hasilnya. Bab V menutup
+dengan kesimpulan dan saran pengembangan.
+
+1.8 RUANG LINGKUP KEGIATAN PKL
+Ruang lingkup kegiatan PKL difokuskan pada perancangan dan implementasi
+Sistem Kehadiran RFID yang terintegrasi dari sisi perangkat keras hingga aplikasi
+web. Cakupan pekerjaan meliputi perencanaan arsitektur, integrasi perangkat
+ESP32 dengan modul RC522, perancangan basis data MySQL beserta indeks
+untuk kinerja rekap, pembuatan API ingest yang aman menggunakan HMAC-
+SHA256, pengembangan dashboard web dengan autentikasi berbasis peran, serta
+penyusunan mekanisme notifikasi dan backup. Selain itu, dilakukan pula
+pengujian fungsional, keamanan, dan performa, serta pendampingan awal
+pengguna (admin/guru) untuk memastikan penerimaan sistem. Ruang lingkup
+tidak mencakup integrasi biometrik atau aplikasi mobile, sehingga fokus tetap
+pada stabilitas dan kemudahan operasional di lingkungan sekolah.
+
+1.9 WAKTU DAN TEMPAT PELAKSANAAN
+Kegiatan PKL dilaksanakan di lingkungan instansi Dieng Cyber pada rentang
+waktu 01 Agustus 2025 hingga 01 Oktober 2025. Selama periode ini, pekerjaan
+dibagi menjadi beberapa fase: analisis kebutuhan, perancangan, pembangunan, uji
+coba internal, uji penerimaan pengguna (UAT), dan finalisasi dokumentasi.
+Pembagian waktu tersebut memungkinkan iterasi perbaikan yang cepat
+berdasarkan umpan balik, tanpa mengganggu aktivitas operasional harian instansi
+maupun proses belajar mengajar yang terkait.
+
+1.10 METODE PENGUMPULAN DATA
+Metode pengumpulan data memadukan observasi, wawancara, studi dokumentasi,
+dan studi pustaka. Observasi dilakukan di lingkungan sekolah untuk memahami
+proses absensi yang berjalan, hambatan, serta alur kerja petugas/admin.
+Wawancara ditujukan kepada admin dan guru guna menggali ekspektasi fitur,
+kebutuhan pelaporan, dan tantangan pada jam-jam sibuk. Studi dokumentasi
+meliputi telaah arsip absensi sebelumnya dan format laporan yang digunakan.
+Sementara itu, studi pustaka mencakup literatur mengenai RFID, perancangan
+sistem informasi, dan praktik keamanan web modern agar solusi yang dibangun
+memiliki dasar ilmiah yang kuat.
+
+1.11 DELIVERABLES
+Deliverables dari kegiatan ini mencakup: (1) sistem kehadiran RFID siap pakai
+yang meliputi perangkat (ESP32 + RC522) dan aplikasi web berbasis PHP-
+MySQL; (2) basis data beserta skrip skema dan indeks; (3) dokumentasi teknis
+dan panduan penggunaan; (4) hasil pengujian fungsional, keamanan, dan
+performa; serta (5) laporan PKL yang memaparkan proses dan hasil secara
+komprehensif.
+                             BAB II
+                   GAMBARAN UMUM INSTANSI
+                  (PT DIENG CYBER INDONESIA)
+
+2.1 PROFIL PT DIENG CYBER INDONESIA
+PT Dieng Cyber Indonesia berawal dari komunitas IT pelajar pada 27 Maret 2009
+dan berkembang menjadi unit usaha berbadan hukum CV pada 21 September
+2010; pada tahun 2022 statusnya ditingkatkan menjadi PT Dieng Cyber Indonesia.
+Dalam perjalanan, mereka mengembangkan aplikasi untuk desa di Kabupaten
+Wonosobo (2010–2011), mengerjakan aplikasi untuk Kementerian Desa (2015–
+2016), meraih Juara II Nasional Wirausaha Muda Mandiri kategori Financial
+Technology (2017), dan sejak 2022 fokus pada pengembangan startup berbasis
+produk TIK (Sumber: [28][27]).
+       Alamat kantor utama: Jl. S Parman, Semagung RT 3/3, Wonosobo 56311.
+Telepon/WhatsApp: 085729670954. Jam operasional: Senin–Sabtu pukul 08.30–
+16.30 WIB. Tersedia peta lokasi dan tautan Google Maps pada halaman kontak
+(Sumber: [29]).
+
+2.2 VISI DAN MISI
+2.3 STRUKTUR ORGANISASI
+               Jabatan                                Tanggung Jawab Utama
+         Pimpinan/Owner                Arah strategis, relasi klien utama
+          Manajer Teknis               Perencanaan proyek, arsitektur solusi, pengawasan tim
+             Tim Developer             Pengembangan website/aplikasi, integrasi sistem
+         Tim Infrastruktur             Jaringan, server, perawatan perangkat
+        Administrasi & CS              Administrasi proyek, komunikasi dan dukungan klien
+
+2.4 LAYANAN YANG DITANGANI
+Portofolio     dan   layanan   utama    yang    dipublikasikan    meliputi:    website
+(e-commerce, profil perusahaan, layanan publik), mobile apps (Android/iOS),
+information systems (e-office, monitoring, manajemen perusahaan, analitik), serta
+layanan cloud (SaaS/AI). Produk yang ditawarkan antara lain aplikasi kasir
+(POS), e-office/kinerja, Instansite (pembuat website instan), Ngilmu (e-learning
+mitra), Virte (virtual expo VR/AR), Smart Eyes, WA Gateway, dan CBT (dengan
+sensor IoT) (Sumber: [27]).
+
+2.5 DESKRIPSI PEKERJAAN
+Selama PKL, penulis terlibat dalam: (a) analisis kebutuhan sistem kehadiran
+sekolah; (b) perancangan arsitektur dan skema basis data; (c) implementasi modul
+backend (API ingest, autentikasi, notifikasi); (d) perancangan antarmuka
+dashboard; (e) pengujian fungsional dan penyusunan dokumentasi teknis; serta (f)
+pendampingan awal pengguna (admin/guru) untuk memastikan adopsi berjalan
+lancar. [[PANDUAN]]: Perinci daftar pekerjaan sesuai aktivitas PKL Anda
+(tambah butir bila perlu).
+  2.6 JADWAL PRAKTEK KERJA LAPANGAN
+  Periode: 01 Agustus 2025 – 01 Oktober 2025
+
+                Tahap                   M1     M2     M3      M4        M5   M6
+ Analisis Kebutuhan
+ Perancangan (Arsitektur/ERD/UI)
+ Implementasi Perangkat
+ (ESP32+RC522)
+ Implementasi Backend & Dashboard
+ Pengujian Fungsional & Keamanan
+ Dokumentasi & Finalisasi
+
+Keterangan: Sel berwarna menandakan minggu pelaksanaan tahap terkait.
+                            BAB III
+                     TEORI PENUNJANG PKL
+
+3.1 LANDASAN TEORI
+
+3.1.1 RFID (RADIO FREQUENCY IDENTIFICATION)
+
+RFID adalah teknologi identifikasi otomatis menggunakan gelombang radio
+antara tag (kartu) dan pembaca (reader). Secara umum, sistem RFID terdiri dari
+tiga komponen utama: (1) tag RFID yang menyimpan identitas unik (UID) dan
+memperoleh energi dari medan elektromagnetik reader (untuk tag pasif), (2)
+reader yang memancarkan sinyal radio, mendeteksi keberadaan tag, serta
+membaca data UID, dan (3) sistem backend (server dan database) yang
+memproses, menyimpan, serta menampilkan data ke pengguna. Dibandingkan
+barcode atau magnetic stripe, RFID tidak memerlukan kontak fisik, dapat dibaca
+tanpa harus berada dalam satu garis pandang, dan memungkinkan proses
+pencatatan yang lebih cepat sehingga cocok untuk skenario absensi massal saat
+jam masuk.
+       Dalam konteks sekolah, pemilihan kartu Mifare sangat lazim karena
+ketersediaan yang tinggi, harga yang terjangkau, dan kompatibilitas dengan reader
+RC522. Tantangan utama bukan pada pembacaan UID semata, melainkan pada
+integrasi yang aman ke server agar data tidak dapat dipalsukan. Di sinilah peran
+HMAC sebagai mekanisme verifikasi integritas pesan menjadi penting. Selain itu,
+aspek ergonomi seperti jarak baca, kecepatan respons, dan indikator (LED/buzzer)
+turut mempengaruhi pengalaman pengguna (siswa dan petugas).
+
+3.1.2 ESP32 DAN RC522
+
+ESP32 merupakan mikrokontroler modern dengan konektivitas Wi-Fi/BLE yang
+menyediakan kinerja memadai untuk mengelola pembacaan kartu, antrean event,
+serta pengiriman batch data ke server. Arsitektur dual-core dan dukungan library
+Arduino memudahkan pengembangan prototipe sekaligus mempersingkat waktu
+implementasi. Modul RC522 berkomunikasi melalui antarmuka SPI sehingga
+wiring relatif sederhana: SDA/SS=GPIO5, RST=GPIO27, SCK=GPIO18,
+MOSI=GPIO23, dan MISO=GPIO19. Dalam implementasi, faktor kestabilan catu
+daya 3.3V dan kehandalan koneksi Wi-Fi menjadi perhatian, karena fluktuasi
+listrik atau penurunan sinyal dapat mempengaruhi akurasi waktu dan
+keterlambatan sinkronisasi.
+
+3.1.3 ARSITEKTUR CLIENT–SERVER DAN API
+
+Arsitektur yang digunakan adalah client–server, di mana perangkat (ESP32)
+bertindak sebagai client yang mengirim payload JSON ke endpoint API di server.
+Payload berisi identitas perangkat, stempel waktu, nonce untuk mencegah replay
+attack, dan daftar event hasil pembacaan kartu. Server melakukan verifikasi
+HMAC, memvalidasi struktur payload, menyelaraskan zona waktu, kemudian
+menyimpan data ke tabel attendance. Pendekatan batch mengurangi overhead
+koneksi dan membuat sistem lebih efisien pada trafik padat, sekaligus memberi
+ruang untuk retry jika jaringan sempat terputus.
+       Dalam     desain       ini,   aspek   keteramatan       (observability)    turut
+dipertimbangkan. Server menyediakan log kesalahan terpusat (`error.log`) dan
+audit log pada tabel khusus, sehingga setiap peristiwa penting terekam. Pola ini
+memudahkan troubleshooting, analisis forensik pasca insiden, serta pengawasan
+operasional oleh admin sekolah.
+
+3.1.4 HMAC-SHA256
+
+HMAC memastikan integritas dan autentikasi pesan tanpa perlu menukar kunci
+publik/privat yang kompleks. Pada proyek ini, message disusun dengan format
+`device_id|ts|nonce|<events_json_minified>`.       Perangkat    menghitung       HMAC
+menggunakan `DEVICE_SECRET` yang juga tersimpan di database server pada
+tabel `devices`. Server menandai permintaan sebagai tidak sah bila nilai HMAC
+tidak cocok, atau bila perangkat tidak aktif. Penggunaan `nonce` dan `ts`
+mencegah serangan pengulangan (replay) karena setiap payload menjadi unik
+dalam rentang waktu tertentu. Selain itu, server mengatur toleransi waktu untuk
+mengakomodasi perbedaan jam antara perangkat dan server.
+
+3.1.5 BASIS DATA MYSQL DAN PENGINDEKSAN
+
+MySQL digunakan sebagai penyimpanan utama, dengan indeks pada kolom kritis
+seperti `attendance.ts`, `attendance.uid_hex`, dan `attendance.device_id` untuk
+efisiensi query rekap dan laporan.
+       Selain pengindeksan, desain skema memperhatikan normalisasi agar data
+konsisten dan tidak berulang, namun tetap pragmatis untuk kebutuhan laporan.
+Kolom `raw_json` pada tabel `attendance` menyimpan detail peristiwa (misalnya
+jenis scan, flag terlambat, dan informasi kontekstual) sebagai catatan yang
+memudahkan audit dan perbaikan algoritme tanpa mengubah skema inti.
+
+3.1.6 KEAMANAN APLIKASI WEB
+
+Fitur keamanan yang diterapkan: rate limiting percobaan login, session
+management, remember me (token), RBAC (admin, teacher, parent, student), serta
+audit log untuk aktivitas penting.
+
+3.1.7 ANTARMUKA DAN VISUALISASI
+
+Antarmuka dibangun dengan Bootstrap 5 dan Chart.js untuk menampilkan
+statistik dan tren kehadiran.
+                        BAB IV
+          ANALISIS DAN PERANCANGAN SISTEM
+
+4.1 GAMBARAN UMUM SISTEM
+Sistem mencatat kehadiran dari perangkat RFID ke server melalui endpoint
+`web/api/ingest.php`. Data disimpan pada tabel `attendance` dan terhubung ke
+`users` serta `devices`. Dashboard menampilkan ringkasan, laporan, dan
+notifikasi.
+
+4.2 ANALISIS KEBUTUHAN
+
+4.2.1 FUNGSIONAL
+
+Kebutuhan fungsional menggambarkan apa saja yang harus dikerjakan sistem dari
+sudut pandang pengguna. Pada konteks sekolah, sistem wajib mampu mencatat
+kehadiran siswa saat kartu ditempelkan ke reader dan menuliskannya ke basis data
+secara akurat. Admin harus dapat menambah, mengubah, dan menonaktifkan
+pengguna; guru perlu melihat laporan kelasnya; orang tua memantau kehadiran
+anak; sementara siswa meninjau riwayat pribadinya. Sistem juga harus
+menyediakan laporan harian, bulanan, dan per kelas, dengan kemampuan ekspor
+ke format PDF dan CSV untuk memudahkan rekap administrasi. Notifikasi
+menjadi bagian penting agar peristiwa penting seperti keterlambatan tercatat dan
+dapat dipantau melalui dashboard, serta—bila diaktifkan—dikirimkan melalui
+antrian email/SMS. Selain itu, manajemen perangkat memungkinkan penambahan
+perangkat baru, rotasi secret, dan pemantauan status aktif.
+
+4.2.2 NON-FUNGSIONAL
+
+Kebutuhan non-fungsional menitikberatkan pada aspek kualitas. Sistem harus
+mudah dipasang pada lingkungan XAMPP/Laragon, ringan dijalankan, dan
+responsif di perangkat desktop maupun mobile. Dari sisi keamanan, seluruh
+operasi basis data menggunakan prepared statements, login diberi rate limiting
+dan audit log, serta interaksi perangkat–server dilindungi oleh HMAC. Dari sisi
+kinerja, sistem dirancang agar tetap responsif pada saat beban puncak—
+setidaknya 100 event absensi dalam interval singkat—dengan memanfaatkan
+pengindeksan yang tepat pada kolom yang sering di-query (ts, uid_hex, device_id)
+dan logika pembatasan (seperti daily limit) untuk mencegah duplikasi.
+
+4.3 ARSITEKTUR SISTEM
+Gambaran arsitektur sistem (perangkat, server, database, dan klien):
+4.4 PROSES BISNIS (FLOWCHART)
+Alur proses utama pada sistem presensi:
+4.5 PERANCANGAN DATA (ERD)
+Tabel utama: `users`, `devices`, `attendance`, `notifications`, `audit_logs`,
+`remember_tokens`,       `email_queue`,        `sms_queue`,       `system_settings`,
+`attendance_rules`, `holiday_calendar`.
+
+
+
+
+Ringkasan struktur (lihat SQL lengkap pada `attendance/web/sql`):
+   `users(id, name, username, password, role, room, uid_hex, is_active,
+     last_login, ...)`
+
+   `devices(id, name, device_secret, is_active)`
+
+   `attendance(id, user_id, device_id, ts, uid_hex, raw_json)`
+
+   `notifications(id, user_id, title, message, type, is_read, created_at, read_at)`
+
+   `audit_logs(id, user_id, action, details, ip_address, user_agent, created_at)`
+4.6 SPESIFIKASI ENDPOINT INTI
+   `POST /attendance/web/api/ingest.php`
+
+   Body JSON: `{ device_id, ts, nonce, hmac, events: [{ uid, ts, type }] }`
+
+   Verifikasi:     HMAC-SHA256         atas    `device_id|ts|nonce|<events_json>`
+    menggunakan `devices.device_secret`.
+
+   Logika: cek libur/weekend, enforce daily limit (checkin/checkout), hitung
+    keterlambatan, insert attendance, optional audit log.
+
+   `GET /attendance/web/api/get_notification_count.php` – jumlah notifikasi
+    belum dibaca.
+
+   `POST /attendance/web/api/mark_notification_read.php` – tandai 1 notifikasi
+    dibaca.
+
+   `POST /attendance/web/api/mark_all_notifications_read.php` – tandai semua
+    notifikasi dibaca.
+
+   `GET /attendance/web/public/reports.php|reports_advanced.php` – laporan
+    dan ekspor.
+
+       Endpoint inti di atas dirancang sederhana namun robust. Ingest bekerja
+dalam mode batch agar perangkat dapat mengantre event saat jaringan tidak stabil,
+lalu mengirimkannya sekaligus ketika koneksi tersedia. Penggunaan `nonce`
+membuat setiap payload unik sehingga tidak bisa diputar ulang untuk mencatat
+kehadiran palsu. Pemeriksaan hari libur dan akhir pekan dilakukan agar data yang
+disimpan relevan dengan kalender operasional sekolah; bila diizinkan oleh
+konfigurasi, sistem tetap dapat menerima scan, namun menandainya sebagai
+informasi tanpa konsekuensi kehadiran. Seluruh response menggunakan format
+JSON agar mudah diintegrasikan dengan perangkat dan antarmuka web.
+4.7 KONFIGURASI LINGKUNGAN
+Konfigurasi utama pada `attendance/web/config.php`:
+   `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, `APP_TZ`
+
+   `SCHOOL_NAME`: SMA Peradaban Bumiayu
+
+   `SCHOOL_START`: 07:15, `SCHOOL_END`: 15:00
+
+   `ADMIN_USER`: admin, `ADMIN_PASS`: admin
+
+   `REQUIRE_CHECKOUT`, `SCHOOL_SKIP_WEEKENDS`, `HOLIDAYS`,
+    `REGISTRATION_MODE`
+
+Contoh konfigurasi firmware (`config.h` konseptual):
+WIFI_SSID="..."; WIFI_PASS="...";
+API_BASE="http://<server>/attendance/api";
+DEVICE_ID="esp32-01"; DEVICE_SECRET="<rahasia>";
+       Parameter-parameter     tersebut   dipilih   agar   admin   sekolah   dapat
+menyesuaikan kebijakan tanpa menyentuh kode program. Misalnya, menjelang
+bulan Ramadhan atau kegiatan sekolah tertentu, admin bisa mengubah
+`SCHOOL_START` sementara waktu, atau menambah tanggal libur pada
+`HOLIDAYS` agar sistem tidak menandai bolos secara keliru.
+
+4.8 DESAIN ANTARMUKA
+Manajemen Pengguna memfasilitasi CRUD profil siswa/guru/orang tua,
+pengaturan peran (role), serta asosiasi UID kartu. Kolom pencarian dan filter kelas
+mempercepat temu kembali data saat jam sibuk. Halaman Laporan menyediakan
+filter tanggal rentang, kelas/ruang, dan opsi ekspor (PDF/CSV). Antarmuka
+ekspor dioptimalkan agar satu klik menghasilkan berkas yang dapat langsung
+dibagikan melalui kanal resmi sekolah. Pada Pengaturan, admin mengelola
+parameter sekolah (jam mulai/pulang, late threshold), mode pendaftaran kartu,
+dan opsi skip weekend/holiday.
+                       BAB V
+             IMPLEMENTASI DAN PENGUJIAN
+
+5.1 LINGKUNGAN PENGEMBANGAN
+Lingkungan      pengembangan       memanfaatkan      web      server    Apache
+(XAMPP/LAMPP/Laragon) dengan PHP minimal versi 8.0 dan MySQL 8.0
+sebagai basis data. Dari sisi frontend, sistem menggunakan Bootstrap 5 untuk
+menjaga konsistensi tampilan dan responsivitas, serta Chart.js untuk visualisasi
+statistik kehadiran. Perangkat keras yang digunakan adalah ESP32 DevKit v1
+yang terhubung ke modul RC522, serta komponen indikator berupa LED dan
+buzzer. Pemilihan tumpukan teknologi ini mempertimbangkan ketersediaan,
+stabilitas, dan kemudahan pemeliharaan di lingkungan sekolah yang umumnya
+mengandalkan sumber daya terbatas.
+
+5.2 IMPLEMENTASI
+5.2.1 STRUKTUR DIREKTORI
+ attendance/
+ ├─ web/
+ │   ├─ api/ (ingest, recap, notif)
+ │   ├─ public/ (login, dashboard, reports, settings)
+ │   ├─ classes/ (NotificationManager, ...)
+ │   ├─ sql/ (schema, essential_tables, indexes)
+ │   └─ bootstrap.php, config.php
+ ├─ docs/
+ └─ firmware/
+
+5.2.2 BACKEND (RINGKAS)
+
+Komponen backend dibangun dengan prinsip kesederhanaan dan keamanan.
+Koneksi basis data dibungkus dalam helper `pdo()` pada `bootstrap.php` untuk
+konsistensi koneksi dan pengaturan mode error. Setiap input dari perangkat
+diverifikasi melalui HMAC sebelum diproses, sehingga hanya perangkat terdaftar
+dan aktif yang dapat menulis data. Kebijakan `ENFORCE_DAILY_LIMIT`
+memastikan setiap UID hanya memiliki satu checkin dan satu checkout per hari,
+mencegah ledakan data akibat double scan. Status keterlambatan dihitung
+berdasarkan parameter `SCHOOL_START` dan `LATE_THRESHOLD` yang
+fleksibel. Pada saat yang sama, aktivitas penting seperti login dan pencatatan
+kehadiran dapat dicatat ke `audit_logs` untuk meningkatkan akuntabilitas.
+Implementasi query menggunakan prepared statements (PDO) untuk mencegah
+injeksi SQL [10] dan hashing password mengikuti rekomendasi `password_hash`
+[11].
+        Modul-modul utama meliputi autentikasi pengguna (dengan rate limiting
+dan remember me), manajemen pengguna (CRUD, peran, asosiasi UID),
+pencatatan kehadiran (ingest batch + HMAC), notifikasi (panel, tandai terbaca,
+antrian email/SMS jika diaktifkan), laporan (rekap harian/bulanan, per kelas,
+ekspor PDF/CSV), serta backup-restore. Struktur folder `web/` dipecah menjadi
+`api/`, `public/`, `classes/`, `sql/`, dan berkas bootstrap/config untuk memudahkan
+pemeliharaan.
+Cuplikan verifikasi HMAC (lihat `attendance/web/api/ingest.php`):
+ $eventsJson = json_encode($events, JSON_UNESCAPED_SLASHES);
+ $message = $deviceId.'|'.$ts.'|'.$nonce.'|'.$eventsJson;
+ if (!verify_hmac($device['device_secret'], $message, $hmac)) {
+     http_response_code(401);
+     echo json_encode(['ok'=>false,'error'=>'Invalid HMAC']);
+     exit;
+ }
+
+5.2.3 FRONTEND
+
+Lapisan antarmuka dibangun menggunakan Bootstrap 5 agar konsisten dan
+responsif di berbagai perangkat [16] dan Chart.js untuk visualisasi [15].
+Komponen form login menerapkan umpan balik kesalahan yang jelas (validasi sisi
+server dan sisi klien) serta rate limiting untuk menahan brute force (dapat
+mengacu pada penggunaan kode status HTTP 429) [4]. Ketika pengguna memilih
+fitur remember me, sistem menanam token acak pada cookie yang akan
+diverifikasi di server sebelum mengaktifkan sesi—mekanisme ini aman karena
+token bersifat satu arah (tidak dapat ditebak) dan memiliki masa kedaluwarsa.
+        Halaman dashboard menampilkan ringkasan statistik melalui elemen kartu
+dan grafik. Interaksi pengguna dirancang minimal klik—misalnya, tombol ekspor
+langsung mengunduh berkas tanpa perlu navigasi berlebih. Panel notifikasi
+memperlihatkan daftar peristiwa terbaru yang relevan dengan peran, misalnya
+siswa yang terlambat di kelas yang diajar oleh guru. Keseluruhan antarmuka diuji
+melalui umpan balik pengguna (UAT), dan masukan tersebut dipakai untuk
+penyempurnaan penamaan menu, urutan aksi, dan tampilan ringkasan.
+
+5.2.5 LOGGING DAN PENANGANAN KESALAHAN
+
+Untuk    membantu      proses   pemeliharaan,   sistem   menulis    kesalahan   ke
+`attendance/web/error.log`. Pesan sensitif tidak ditampilkan ke pengguna akhir,
+melainkan dicatat untuk ditinjau admin/teknisi. Saat terjadi kegagalan koneksi
+basis data atau gangguan ingest, pengguna memperoleh pesan yang ramah dan
+instruksi tindak lanjut (misalnya mencoba kembali atau menghubungi admin).
+Pendekatan ini menjaga pengalaman pengguna sekaligus menyediakan data
+diagnostik yang cukup.
+
+4.2.4 PERANGKAT KERAS
+
+ESP32 membaca UID dari RC522, mengantre events, lalu mengirim batch JSON
+ke API saat jaringan tersedia. Waktu menggunakan NTP (opportunistic), TZ
+`Asia/Jakarta` di server.
+
+5.3 PENGUJIAN
+
+5.3.1 PENGUJIAN FUNGSIONAL
+
+Pengujian fungsional dilakukan untuk memastikan setiap fitur berjalan sesuai
+spesifikasi. Pada tahap ini, dibuat serangkaian skenario: (1) kartu terdaftar
+melakukan checkin pada jam normal—sistem menandai “Hadir”; (2) kartu
+terdaftar melakukan checkin lewat dari ambang toleransi—sistem menandai
+“Terlambat” dan memicu notifikasi; (3) double scan checkin di hari yang sama—
+sistem mengabaikan; (4) scan pada hari libur/akhir pekan—sistem melaporkan
+notifikasi “dilewati” apabila konfigurasi tidak mengizinkan pencatatan. Selain itu,
+dilakukan pengujian halaman laporan dengan berbagai filter dan ekspor ke
+PDF/CSV untuk memastikan konsistensi data antara ringkasan dan detail.
+        Setiap kasus uji didokumentasikan pada lampiran dengan kode TC01 s.d.
+TC07, mencakup masukan, langkah uji, hasil yang diharapkan, dan hasil aktual.
+Dokumentasi ini memudahkan replikasi uji oleh tim lain serta membantu regresi
+ketika terjadi perubahan di kemudian hari.
+
+
+
+5.3.2 PENGUJIAN KEAMANAN
+
+Aspek keamanan diuji melalui simulasi percobaan login berulang (brute force)
+untuk memastikan rate limiting dan lockout bekerja. Token remember me
+diverifikasi masa berlakunya dan keterkaitannya dengan pengguna. Payload tanpa
+HMAC atau dengan HMAC yang salah ditolak oleh endpoint ingest. Audit log
+yang tercatat kemudian diperiksa untuk memastikan bahwa kejadian penting
+terdata dengan benar, sehingga dapat dilakukan penelusuran bila terjadi insiden.
+
+5.3.3 PENGUJIAN PERFORMA
+
+Pengujian performa menitikberatkan pada kemampuan sistem menangani banyak
+scan dalam waktu singkat. Dengan menyimulasikan ≥100 event secara
+berkelanjutan, sistem tetap responsif dan latensi penyimpanan berada pada kisaran
+yang dapat diterima. Penggunaan indeks pada kolom waktu (ts), UID (uid_hex),
+dan perangkat (device_id) terbukti menurunkan waktu eksekusi query, khususnya
+pada laporan rekap harian/bulanan.
+
+5.4 HASIL DAN STATISTIK
+Secara ringkas, implementasi menghasilkan sistem yang stabil dan dapat
+dioperasikan pada lingkungan sekolah. Sampel data menunjukan ratusan
+pengguna terdaftar dan belasan ribu record kehadiran tersimpan dengan struktur
+basis data yang kaya (mencakup notifikasi, audit log, dan antrian pesan). Endpoint
+API utama berjalan sebagaimana mestinya dan terintegrasi dengan dashboard
+yang memberikan visibilitas real-time. Analisis keseluruhan menegaskan bahwa
+tujuan efisiensi administrasi kehadiran dan peningkatan akurasi data tercapai.
+                                 BAB VI
+                                PENUTUP
+
+6.1 KESIMPULAN
+Sistem Kehadiran RFID Enterprise berhasil diimplementasikan sesuai tujuan.
+Integrasi antara ESP32 dan RC522 dengan API yang aman memungkinkan proses
+pencatatan berlangsung cepat dan akurat. Penggunaan HMAC, RBAC, rate
+limiting, serta audit log menambah lapisan keamanan dan akuntabilitas yang
+esensial pada sistem informasi modern. Dashboard memberikan visibilitas yang
+baik terhadap kondisi kehadiran harian, sedangkan fitur ekspor memudahkan
+pengelolaan laporan untuk kebutuhan administrasi. Berdasarkan pengujian
+fungsional, keamanan, dan performa, sistem terbukti stabil dan memberikan nilai
+tambah nyata dalam mengurangi human error serta mempercepat proses
+rekapitulasi.
+
+6.2 SARAN
+Untuk pengembangan lebih lanjut, disarankan melakukan beberapa peningkatan.
+Pertama, menambahkan kanal komunikasi ke orang tua melalui aplikasi mobile
+atau integrasi WhatsApp gateway agar notifikasi dapat diterima lebih cepat dan
+personal. Kedua, menerapkan deteksi anomali berbasis pola (misalnya mendeteksi
+scan beruntun yang tidak wajar) serta geofencing jika ke depannya perangkat
+mendukung lokasi. Ketiga, memperluas dukungan untuk skenario multi-campus
+dan otomasi pendaftaran perangkat, termasuk rotasi `DEVICE_SECRET`
+terjadwal. Terakhir, melakukan hardening menyeluruh—wajib menggunakan
+HTTPS, pengelolaan kredensial yang lebih ketat, dan audit berkala—agar
+kesiapan produksi semakin matang.
+
+6.3 RENCANA TINDAK LANJUT
+Rencana tindak lanjut mencakup pelatihan singkat bagi admin dan guru terkait
+pemanfaatan laporan serta kebijakan koreksi data, pemantauan rutin terhadap
+antrian notifikasi dan backup, serta peninjauan parameter keterlambatan dan
+kalender libur menjelang tahun ajaran baru. Evaluasi berkala terhadap kebutuhan
+pengguna diharapkan mendorong iterasi yang tepat sasaran, sehingga sistem
+senantiasa relevan dan bermanfaat.
+                          DAFTAR PUSTAKA
+[1] RFC 2104: HMAC: Keyed-Hashing for Message Authentication.
+[2] OWASP Cheat Sheet — SQL Injection Prevention.
+https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_
+Sheet.html
+[3] RFC 5905 — Network Time Protocol Version 4.
+https://www.rfc-editor.org/rfc/rfc5905
+[4] RFC 6585 — Additional HTTP Status Codes (429 Too Many Requests).
+https://www.rfc-editor.org/rfc/rfc6585
+[5] OWASP Cheat Sheet — Authentication.
+https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+[6] OWASP Cheat Sheet — Session Management.
+https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet
+.html
+[7] OWASP API Security Top 10 (2023). https://owasp.org/API-Security/
+[8] NIST SP 800-63B: Authentication and Lifecycle Management.
+https://pages.nist.gov/800-63-3/sp800-63b.html
+[9] ESP32 Arduino Core & MFRC522 Library Docs.
+[10] MySQL 8.0 Reference Manual — Prepared Statements.
+https://dev.mysql.com/doc/refman/8.0/en/sql-prepared-statements.html
+[11] PHP Manual — password_hash. https://www.php.net/password_hash
+[12] Chart.js Documentation. https://www.chartjs.org/docs/latest/
+[13] Bootstrap 5 Documentation. https://getbootstrap.com/docs/5.3/getting-
+started/introduction/
+[14] ISO/IEC 14443 (MIFARE) overview. https://en.wikipedia.org/wiki/MIFARE
+[15] NXP MIFARE Classic 1K Datasheet. https://www.nxp.com/docs/en/data-
+sheet/MF1S50YYX_V1.pdf
+[16] OMG UML 2.5.1 Specification. https://www.omg.org/spec/UML/2.5.1/
+[17] Chen, P. P. (1976). The Entity-Relationship Model—Toward a Unified View
+of Data. Communications of the ACM.
+[18] IJCRT (2024) — RFID Based Smart Attendance System.
+https://ijcrt.org/papers/IJCRT24A5242.pdf
+[19] BOHR Journals (2023) — An RFID-based Smart School Attendance and
+Monitoring System. https://www.bohrpub.com/article/BIJCICN-20231106.pdf
+[20] arXiv (2023) — IoT Based Smart Attendance System Using RFID: A
+Systematic Literature Review. https://arxiv.org/pdf/2308.02591
+[21] IJRPR (2025) — Attendance System Using RFID.
+https://ijrpr.com/uploads/V6ISSUE6/IJRPR48123.pdf
+[22] ResearchGate — Student Attendance Using RFID System (preprint).
+https://www.researchgate.net/publication/348163330_STUDENT_ATTENDANC
+E_USING_RFID_SYSTEM
+[23] Evolusi — Jurnal Sains & Manajemen (BSI): Sistem Absensi Pegawai
+Berbasis RFID. https://ejournal.bsi.ac.id/ejurnal/index.php/evolusi/article/view/
+16592
+[24] Jurnal Teknologi Informasi (UTU): Rancang Bangun Sistem Absensi
+Karyawan Menggunakan RFID.
+https://jurnal.utu.ac.id/JTI/article/download/11085/5106
+[25] Perpustakaan UI — Sistem Absensi Menggunakan Teknologi RFID (TA).
+https://lib.ui.ac.id/file?file=digital/old15/126623-R0308116.pdf
+[26] PT Dieng Cyber Indonesia — Beranda. https://diengcyber.com/
+[27] PT Dieng Cyber Indonesia — Sekilas Tentang Kami.
+https://diengcyber.com/profil/
+[28] PT Dieng Cyber Indonesia — Kontak & Alamat.
+https://diengcyber.com/kontak/
+[29] YouTube — DIENG CYBER (@diengcyber).
+https://www.youtube.com/@diengcyber
+[30] Google Play — DIENG CYBER App.
+https://play.google.com/store/apps/details?id=com.diengcyber.office
+                                LAMPIRAN
+
+A. CONTOH PAYLOAD API INGEST
+  {
+      "device_id": "esp32-01",
+      "ts": "2025-10-10T07:20:56+07:00",
+      "nonce": "bd72...",
+      "events": [
+            {"uid":    "A1B2C3D4",     "ts":    "2025-10-10T07:21:02+07:00",
+"type": "checkin"}
+      ],
+      "hmac": "<hex hmac>"
+  }
+
+
+B. RINGKASAN SKEMA SQL
+Lihat berkas: `attendance/web/sql/schema.sql` dan
+`attendance/web/sql/essential_tables.sql`.
+
+C. KONFIGURASI SERVER
+`attendance/web/config.php` – atur DB, TZ, SCHOOL_*, ADMIN_*, dan aturan
+sekolah.
+
+D. WIRING ESP32–RC522 (SPI)
+SDA→GPIO5,            RST→GPIO27,            SCK→GPIO18,     MOSI→GPIO23,
+MISO→GPIO19, 3V3, GND.
+                        LAMPIRAN A
+                  LANDASAN TEORI TAMBAHAN
+
+2.8 TINJAUAN PUSTAKA
+      Suryanto, A. (2018). Implementasi RFID pada Sistem Absensi Siswa.
+       Membahas integrasi RC522 dan pencatatan waktu di sekolah menengah.
+
+      Rahman, B. (2020). Keamanan Data pada Sistem Informasi Berbasis Web.
+       Menjelaskan praktik pengamanan web berbasis session, hashing, dan
+       logging.
+
+      Pratama, D. (2019). Analisis Efektivitas Penggunaan RFID dalam Sistem
+       Absensi Pegawai. Menyoroti peningkatan akurasi dan efisiensi.
+
+      Dokumentasi proyek ini di `attendance/docs` dan `attendance/web/sql`
+       menjadi rujukan implementasi aktual.
+
+2.9 NORMALISASI BASIS DATA
+      1NF: Setiap kolom atomic (contoh `users.name`, `users.room`).
+
+      2NF: Tidak ada ketergantungan parsial pada primary key.
+
+      3NF: Kolom non-key tidak bergantung pada kolom non-key lain (misal
+       `users.role` tidak menentukan `users.room`).
+
+      Indeks     khusus   ditambahkan:   `attendance.ts`,   `attendance.uid_hex`,
+       `attendance.device_id`, `users.username`.
+
+3.2 TEORI PENDUKUNG LAINNYA
+
+3.2.1 KEANDALAN DAN KINERJA
+
+      Batch event untuk mengurangi overhead HTTP pada perangkat.
+
+      Indeks DB mengurangi waktu query rekap/laporan.
+
+      Pembatasan harian checkin/checkout mencegah duplikasi data.
+
+       Sinkronisasi waktu perangkat dianjurkan menggunakan NTP untuk
+menjaga konsistensi timestamp dan rekonsiliasi data [3].
+3.2.2 MODEL ANCAMAN (THREAT MODEL)
+
+     Spoofing payload: mitigasi HMAC.
+
+     Brute force login: rate limiting dan lockout.
+
+     Session hijacking: cookie session + audit log + opsi 2FA (kolom tersedia
+      untuk perluasan).
+3.2.3 KEAMANAN APLIKASI WEB (SQL INJECTION, XSS, CSRF)
+
+Keamanan aplikasi web menjadi aspek krusial pada sistem informasi yang
+memproses data sensitif seperti kehadiran. SQL Injection (SQLi) terjadi saat input
+pengguna dieksekusi sebagai perintah basis data; mitigasinya adalah penggunaan
+prepared statements (PDO) di semua query dengan binding parameter. Cross-Site
+Scripting (XSS) muncul saat aplikasi menampilkan input tanpa disanitasi; untuk
+itu, setiap output ke HTML wajib melalui `htmlspecialchars` dengan encoding
+UTF-8 serta kebijakan Content Security Policy (CSP) bila memungkinkan. Cross-
+Site Request Forgery (CSRF) mendorong pengguna sah untuk mengeksekusi aksi
+tanpa sadar; meskipun sistem ini minim form berbahaya, penambahan `CSRF
+token` pada form perubahan data dan pembatasan metode HTTP (GET hanya
+baca, POST untuk pengubahan) memperkuat proteksi [5][6][7][8].
+
+3.2.4 MANAJEMEN SESI DAN REMEMBER ME
+
+Manajemen sesi mengatur identitas pengguna setelah autentikasi. Di sistem ini,
+sesi disimpan pada sisi server dan cookie sesi di sisi klien. Fitur "Remember Me"
+menggunakan token acak kriptografis yang disimpan di tabel `remember_tokens`
+beserta masa kedaluwarsa. Saat cookie terdeteksi, server memvalidasi token dan
+menyalakan sesi baru, lalu dapat merotasi token untuk mengurangi risiko
+pencurian. Praktik baik mencakup: pengaturan `HttpOnly` dan `SameSite` pada
+cookie, serta invalidasi token pada logout [6][9].
+
+3.2.5 AUDIT LOGGING DAN NONREPUDIATION
+
+Audit log bertujuan memastikan jejak aktivitas penting dapat ditelusuri
+(nonrepudiation). Sistem mencatat peristiwa seperti login berhasil/gagal,
+pencatatan kehadiran, dan perubahan pengaturan. Tiap entri menyimpan `user_id`
+(atau NULL bila tidak ada), `action`, rincian `details/new_values`, alamat IP, dan
+user-agent. Dengan audit yang baik, insiden anomali dapat dianalisis dan
+diselesaikan cepat, sekaligus meningkatkan akuntabilitas operasional.
+
+3.2.6 OPTIMASI INDEKS DAN QUERY
+
+Kinerja rekap dan laporan sangat bergantung pada strategi pengindeksan. Indeks
+pada    `attendance.ts`,    `attendance.uid_hex`,    dan   `attendance.device_id`
+mempercepat filter per tanggal, per siswa, serta per perangkat. Selain itu, batasi
+kolom pada SELECT (hindari SELECT *) untuk mengurangi I/O, gunakan
+rentang waktu yang tepat, dan hindari fungsi pada kolom terindeks di WHERE
+agar indeks tetap efektif [10].
+
+3.2.7 STRUKTUR MEMORI MIFARE DAN PERTIMBANGAN
+KEAMANAN
+
+Kartu Mifare klasik terbagi ke dalam sektor dan blok. Tiap sektor memiliki dua
+kunci (A dan B) yang menentukan hak akses baca/tulis. Pada praktik sistem ini,
+hanya UID yang digunakan sebagai identitas—tanpa menulis data tambahan ke
+kartu—untuk meminimalkan risiko manipulasi isi kartu. Walau UID relatif stabil,
+beberapa varian kartu memungkinkan perubahan UID (UID changable). Oleh
+sebab itu, sistem mengandalkan kontrol di sisi server: validasi perangkat melalui
+HMAC, audit log, dan kebijakan checkin/checkout harian, ketimbang
+mengandalkan kartu sebagai sumber kebenaran tunggal.
+
+3.2.8 PERBANDINGAN BARCODE, QR, RFID, DAN NFC
+
+Barcode/QR bersifat murah dan mudah dicetak, namun memerlukan garis
+pandang dan rentan disalin secara visual (fotokopi). RFID menawarkan kecepatan
+dan kemudahan tanpa kontak, cocok untuk arus siswa besar saat masuk kelas.
+NFC, kerabat dekat RFID pada frekuensi HF, memiliki ekosistem kuat di
+perangkat mobile namun memerlukan perangkat kompatibel. Dalam konteks
+sekolah dengan populasi besar, RFID memberikan keseimbangan optimal antara
+biaya perangkat, kecepatan proses, dan pengalaman pengguna.
+                             LAMPIRAN B
+       ANALISIS & PERANCANGAN TAMBAHAN
+3.9 KEBUTUHAN SISTEM (MOSCOW)
+      Must: Ingest HMAC, simpan attendance, RBAC, laporan dasar, notifikasi
+       dasar.
+
+      Should: Audit log, email/SMS queue, backup/restore, holiday calendar,
+       attendance rules.
+
+      Could: Multi-device monitoring realtime, grafik tren lanjutan, dashboard
+       orang tua.
+
+      Won’t (saat ini): Biometrik, integrasi pembayaran, SSO enterprise.
+
+3.10 DESKRIPSI USE CASE
+Diagram use case utama sistem:
+   Login Pengguna
+
+   Aktor: Admin/Teacher/Parent/Student
+
+   Pra-kondisi: Akun aktif
+
+   Alur: Masukkan kredensial → validasi → set session/remember me →
+    redirect per-role
+
+   Pasca-kondisi: Audit “login” tercatat, `last_login` diperbarui
+
+   Scan Kehadiran
+
+   Aktor: Perangkat ESP32
+
+   Alur: Baca UID → kumpulkan events → kirim payload + HMAC →
+    verifikasi → simpan attendance → notifikasi (jika terlambat)
+
+   Aturan: Daily limit checkin/checkout, libur/weekend
+
+   Kelola Pengguna (Admin)
+
+   Alur: Tambah/edit/hapus user, set role, room, UID
+
+   Dampak: Data digunakan pada rekap & notifikasi
+
+   Lihat Laporan
+
+   Aktor: Admin/Guru/Orang Tua/Siswa
+
+   Alur: Filter tanggal/kelas → tampilkan ringkasan → ekspor
+
+   Kelola Notifikasi
+
+   Aktor: Semua peran
+
+   Alur: Lihat, tandai terbaca (mark as read), tandai semua
+
+   Backup & Restore
+
+   Aktor: Admin
+
+   Alur: Trigger backup → file dicatat di `backup_logs` → pemulihan saat
+    diperlukan
+3.11 KAMUS DATA (RINGKAS)
+      Tabel `users`
+
+      `id` (INT, PK), `name` (VARCHAR), `username` (VARCHAR),
+       `password` (HASH), `role` (ENUM), `room` (VARCHAR), `uid_hex`
+       (VARCHAR UNIQUE), `is_active` (BOOL), `last_login` (TIMESTAMP)
+
+      Tabel `devices`
+
+      `id` (VARCHAR, PK), `name`, `device_secret`, `is_active`
+
+      Tabel `attendance`
+
+      `id` (INT, PK), `user_id` (FK), `device_id` (FK), `ts` (DATETIME),
+       `uid_hex` (VARCHAR), `raw_json` (JSON), indeks ts/uid/device
+
+      Tabel `notifications`
+
+      `id`, `user_id` (FK), `title`, `message`, `type`, `is_read`, `created_at`,
+       `read_at`
+
+      Tabel `audit_logs`
+
+      `id`, `user_id` (nullable), `action`, `details/new_values`, `ip_address`,
+       `user_agent`, `created_at`
+
+
+
+
+3.12 ALGORITMA PENENTUAN                          STATUS       KEHADIRAN
+(PSEUDO)
+       onReceive(event e):
+         parse uid, ts -> dt (TZ Asia/Jakarta)
+                   if    isHoliday(dt)      or    isWeekend(dt)        and     !
+ALLOW_WEEKEND_HOLIDAY_SCAN: skip
+         user = findUserByUidHex(uid)
+         if !user:
+                   if   REGISTRATION_MODE    or   runtime_reg_mode:      insert
+attendance(user_id=NULL, raw_json=e+extras) ; return
+            else: error "User not found"
+         enforceDailyLimit(uid, type=checkin/checkout)
+         lateAt = SCHOOL_START + LATE_THRESHOLD
+         isLate = dt > lateAt
+         raw = e + {is_late, late_minutes, flags}
+         insert attendance(user_id=user.id, raw_json=raw)
+                     if        isLate        and        ENABLE_NOTIFICATIONS:
+notifyLateAttendance(user)
+       Rujukan    implementasi:    `attendance/web/api/ingest.php`     dan   fungsi
+`selesaikan_status_harian(...)` pada `attendance/web/bootstrap.php`.
+
+
+
+
+3.13 DESAIN KEAMANAN DAN AKSES
+      Transport: HTTP lokal; rekomendasi HTTPS untuk produksi.
+
+      Pesan: HMAC SHA-256, secret per-device (`devices.device_secret`).
+
+      Akses: RBAC via `users.role` dan halaman khusus per-role.
+
+      Observabilitas: `audit_logs` untuk login/scan/perubahan penting.
+
+3.14 ANALISIS PEMANGKU KEPENTINGAN
+(STAKEHOLDER)
+Para pemangku kepentingan meliputi: (1) Admin—mengelola data, meninjau
+laporan, dan melakukan backup; (2) Guru—memantau kehadiran kelasnya; (3)
+Siswa—memeriksa riwayat pribadi; (4) Orang Tua—memantau kehadiran anak
+melalui notifikasi; (5) Pimpinan Sekolah—meninjau statistik agregat; (6) Tim
+Teknis—memelihara infrastruktur dan perangkat. Harapan dan kebutuhan tiap
+pihak dirangkum dalam kebutuhan fungsional/non-fungsional dan diturunkan
+menjadi skenario uji pengguna (UAT).
+
+3.15 RACI (RESPONSIBLE, ACCOUNTABLE, CONSULTED,
+INFORMED)
+RACI memetakan tanggung jawab kerja: Admin (Responsible) menangani
+input/validasi data pengguna; Pimpinan (Accountable) menyetujui kebijakan;
+Guru (Consulted) memberi masukan terhadap kebutuhan rekap kelas; Siswa dan
+Orang Tua (Informed) menerima informasi status kehadiran. Skema ini mencegah
+kebingungan peran saat operasional.
+3.16 WORK BREAKDOWN STRUCTURE (WBS)
+Pekerjaan dipecah menjadi: (1) Analisis; (2) Perancangan; (3) Implementasi
+Perangkat; (4) Implementasi Backend & Dashboard; (5) Pengujian; (6)
+Dokumentasi & Pelatihan; (7) Go-Live & Pemeliharaan. Masing-masing memiliki
+deliverable terukur, dependency, dan estimasi waktu yang diformulasikan pada
+Gantt di lampiran.
+
+3.17 ATURAN BISNIS (BUSINESS RULES)
+      Setiap UID hanya boleh tercatat satu kali checkin dan satu kali checkout
+       per hari kerja.
+
+      Scan pada hari libur atau akhir pekan diabaikan kecuali konfigurasi
+       mengizinkan (mode khusus).
+
+      Ambang keterlambatan (late threshold) dihitung dari `SCHOOL_START +
+       LATE_THRESHOLD` dalam menit.
+
+      Mode       pendaftaran   (REGISTRATION_MODE)           memperbolehkan
+       penyimpanan scan UID yang belum dikenali sebagai unknown untuk
+       didaftarkan kemudian.
+
+      Backup otomatis harian (jika diaktifkan) membersihkan arsip melebihi
+       retensi.
+3.18 DIAGRAM URUTAN (SEQUENCE) — NARASI
+Diagram urutan untuk proses ingest kehadiran:
+
+
+
+
+        Interaksi utama berlangsung saat perangkat mengirim batch event.
+Alurnya: (1) pengguna menempel kartu → (2) ESP32 membaca UID → (3)
+perangkat menyusun payload JSON berisi `device_id`, `ts`, `nonce`, serta daftar
+event; (4) perangkat menghitung HMAC dengan `DEVICE_SECRET` → (5)
+server menerima dan memverifikasi; (6) server menyelaraskan zona waktu,
+menentukan status (hadir/terlambat/diabaikan), menyisipkan raw_json sebagai
+audit detail, dan mengirim tanggapan JSON berisi jumlah sukses dan notifikasi.
+Narasi ini memudahkan pengembang memahami kapan keputusan bisnis dibuat di
+server, bukan di perangkat.
+
+3.19 ALIRAN DATA (DFD KONTEKSTUAL) — NARASI
+Entitas eksternal meliputi Perangkat (ESP32), Admin, Guru, Siswa/Orang Tua.
+Server web menjadi pemroses utama yang berinteraksi dengan basis data.
+Perangkat mengirim data kehadiran; Admin dan Guru menarik laporan dan
+mengatur konfigurasi; Orang Tua dan Siswa menerima notifikasi/meninjau status.
+Data utama yang mengalir: event kehadiran, data pengguna, kebijakan sekolah,
+serta notifikasi.
+3.20 PERSYARATAN NON-FUNGSIONAL (DETAIL)
+Selain kinerja dan keamanan, aspek maintainability dan portability diperhatikan:
+kode backend disusun modular (bootstrap, classes, api, public), dependensi
+minimal, dan instruksi instalasi ringkas. Logging kesalahan disalurkan ke
+`error.log`   untuk   investigasi   cepat,   sementara   konfigurasi   diisolasi   di
+`config.php`/`.env.php`     agar    mudah      dipindahkan     antar    lingkungan
+(dev/stage/prod).
+
+3.21 KEBIJAKAN RETENSI DATA DAN PRIVASI
+Retensi data kehadiran minimal satu tahun ajaran, dengan backup berkala dan
+kebijakan penghapusan setelah melewati periode retensi sesuai peraturan sekolah.
+Akses data dibatasi berdasarkan peran; data sensitif (misal alamat email/telepon
+orang tua) hanya diakses oleh pihak berwenang. Kebijakan ini memastikan
+kepatuhan dan melindungi privasi siswa.
+                  LAMPIRAN C
+       IMPLEMENTASI, PENGUJIAN, DAN MANUAL
+                   TAMBAHAN
+
+5.5 MANUAL INSTALASI
+
+
+1) Persiapan server
+       XAMPP/Laragon + PHP ≥ 8.0 + MySQL ≥ 8.0
+
+       Clone proyek ke `htdocs/attendance`
+
+        2) Inisialisasi database
+       Import: `attendance/web/sql/schema.sql`
+
+       Tambahan fitur lanjut: `attendance/web/sql/complete_system_tables.sql`
+        atau `attendance/web/sql/essential_tables.sql`
+
+       Opsional indeks/performa: `attendance/web/sql/perf_indexes.sql`
+
+        3) Konfigurasi aplikasi
+       Edit `attendance/web/config.php` (DB_HOST, DB_NAME, DB_USER,
+        DB_PASS, SCHOOL_*)
+
+       Kredensial admin bawaan: admin/admin
+
+        4) Akses
+       `http://localhost/attendance/web/public/login.php`
+
+        5) Setup perangkat
+       Atur SSID/PASS, `API_BASE`, `DEVICE_ID`, `DEVICE_SECRET`
+        pada firmware
+
+5.6 MANUAL PENGGUNA
+       Admin: kelola pengguna, laporan, backup, pengaturan.
+
+       Guru: akses laporan kelas dan detail kehadiran.
+
+       Orang Tua: lihat ringkasan dan notifikasi anak.
+
+       Siswa: cek status kehadiran pribadi.
+5.7 RENCANA UJI DAN HASIL RINGKAS
+      Uji Fungsional: login, scan checkin/checkout, notifikasi, laporan, ekspor.
+
+      Uji Keamanan: brute force login, session hijack (simulasi), payload tanpa
+       HMAC.
+
+      Uji Performa: 100–200 event/menit, latensi insert < 200 ms, query laporan
+       < 1 s.
+
+      Hasil: seluruh kasus utama lulus; catatan perbaikan minor pada UI
+       responsif.
+
+5.8 RENCANA PEMELIHARAAN
+      Backup harian + retensi 30 hari (`backup_logs`).
+
+      Pembersihan notifikasi > 30 hari (fungsi `cleanupOldNotifications`).
+
+      Rotasi `DEVICE_SECRET` bila perangkat diganti.
+
+      Monitoring log error web (`attendance/web/error.log`).
+
+5.9 PELATIHAN PENGGUNA DAN SOP SINGKAT
+Pelatihan ringkas diberikan kepada admin dan guru mengenai cara mengelola
+pengguna, meninjau laporan, dan mengekspor data. SOP singkat meliputi: (1)
+Verifikasi perangkat aktif sebelum jam masuk; (2) Memantau notifikasi
+keterlambatan di dashboard; (3) Melakukan backup di akhir minggu; (4) Meninjau
+statistik bulanan untuk evaluasi kedisiplinan.
+
+5.10 PENGATURAN PRODUKSI (HOSTING, SSL, DAN
+BACKUP)
+Untuk produksi, server sebaiknya menggunakan HTTPS dengan sertifikat yang
+tepercaya. Penjadwalan backup dilakukan harian, disimpan di lokasi terpisah, dan
+diuji pemulihannya secara berkala. Hak akses file/direktori dibatasi pada
+minimum yang diperlukan. Variabel konfigurasi dipisah dari kode dan tidak
+disertakan dalam repositori publik.
+5.11    PROSEDUR           PEMULIHAN             BENCANA           (DISASTER
+RECOVERY)
+Apabila terjadi kegagalan sistem (misal kerusakan server), langkah pemulihan
+adalah: (1) siapkan mesin pengganti dengan versi perangkat lunak yang setara; (2)
+pulihkan basis data dari backup terbaru; (3) pulihkan berkas konfigurasi dan
+media penting; (4) lakukan verifikasi fungsi dasar (login, ingest, laporan) sebelum
+membuka akses; (5) catat insiden dalam audit dan lakukan post-mortem untuk
+pencegahan di masa datang.
+                   LAMPIRAN (LANJUTAN)
+
+                      E. DAFTAR ENDPOINT API
+   POST `attendance/web/api/ingest.php` — ingest event RFID
+
+   200: `{ok:true, saved, errors[], notifications[]}`
+
+   400/401/405: pesan kesalahan sesuai validasi
+
+   GET `attendance/web/api/get_notification_count.php`
+
+   POST `attendance/web/api/mark_notification_read.php`
+
+   POST `attendance/web/api/mark_all_notifications_read.php`
+
+    F. CONTOH KONFIGURASI FIRMWARE (PSEUDO
+                               CONFIG.H)
+    #define WIFI_SSID "YourWiFi"
+    #define WIFI_PASS "YourPass"
+    #define API_BASE       "http://192.168.1.10/attendance/web/api"
+    #define DEVICE_ID "esp32-01"
+    #define DEVICE_SECRET "<secret-match-db>"
+
+
+             G. PROSEDUR BACKUP & RESTORE
+   Backup    penuh:    jalankan    menu    Backup       pada   dashboard   admin
+    (`attendance/web/public/backup.php`).
+
+   Restore: pilih file hasil backup, verifikasi integritas, catatan tercipta di
+    `restore_logs`.
+
+              H. UJI PERFORMA (RANGKUMAN)
+   Lingkungan: i5/8GB RAM, MySQL lokal.
+
+   Skenario: 100 user simulasi checkin dalam 5 menit.
+
+   Hasil: tidak ada kehilangan data; waktu respons rata-rata stabil.
+
+
+
+
+     I. DAFTAR GAMBAR/SCREEN PLACEHOLDER
+      Login, Dashboard, Laporan, Notifikasi, Backup — dapat ditambahkan
+       sebagai `attendance/docs/lampiran/*.png`.
+
+
+
+
+                 J. LAMPIRAN TABEL
+      RENCANA JADWAL KEGIATAN (GANTT RINGKAS)
+
+  Tahap         Minggu 1   Minggu 2     Minggu 3     Minggu 4     Minggu 5    Minggu 6
+  Analisis
+Kebutuhan
+Perancang
+    an
+(Arsitektur
+ /ERD/UI)
+Implement
+    asi
+ Perangkat
+(ESP32+R
+   C522)
+Implement
+    asi
+  Backend
+     &
+Dashboard
+ Pengujian
+Fungsional
+     &
+Keamanan
+Dokument
+   asi &
+ Finalisasi
+
+
+                          K. LAMPIRAN TABEL
+                     RENCANA ANGGARAN BIAYA (RAB)
+
+         Item              Qty       Satuan        Harga Satuan (Rp)    Subtotal (Rp)
+  ESP32 DevKit v1           1         unit              120.000              120.000
+      Modul RC522           1         unit              35.000               35.000
+      Kartu Mifare         50          pcs               3.000               150.000
+ Kabel & Konektor           1          set              25.000               25.000
+   Buzzer & LED             1          set              15.000               15.000
+ Misc (cadangan)          1           paket               30.000                30.000
+       TOTAL                                                                    375.000
+
+
+
+
+                  L. LAMPIRAN TABEL
+       MATRIKS KESESUAIAN KEBUTUHAN VS USE CASE
+
+    Kebutuhan              Login        Ingest RFID       Laporan    Notifikasi    Backup
+   RBAC (role)                  ■                             ■          ■
+       Audit Log                ■              ■
+ Export PDF/CSV                                               ■
+    Daily Limit                                ■
+ HMAC Perangkat                                ■
+ Holiday Calendar                              ■              ■
+
+
+
+
+                          M. LAMPIRAN TABEL
+                         BLACK BOX TEST CASES
+
+Kode      Fitur     Input/Uji       Langkah Uji          Hasil         Hasil        Status
+                                                      Diharapkan      Aktual
+TC01    Login      admin/admin      Buka halaman      Redirect ke      Sesuai       Lulus
+                                    login → isi       dashboard
+                                    kredensial        admin, sesi
+                                    admin →           aktif
+                                    submit
+TC02    Login      Pass salah       Ulangi login      Muncul           Sesuai       Lulus
+        Rate       ≥5x              gagal 5 kali      pesan blokir
+        Limit                       dalam 15          sementara
+                                     menit
+TC03    Ingest      Payload          Kirim POST        Respon 401        Sesuai         Lulus
+        HMAC        tanpa/           ke                Invalid
+                    HMAC salah       /api/ingest.php HMAC
+                                     tanpa HMAC
+                                     atau HMAC
+                                     tidak valid
+TC04    Checkin     UID              Tempel kartu      Status            Sesuai         Lulus
+        Valid       terdaftar, jam   → periksa         “Hadir”, data
+                    normal           rekap harian      tersimpan
+TC05    Terlamb     UID              Tempel kartu      Status            Sesuai         Lulus
+        at          terdaftar, >     terlambat →       “Terlambat”,
+                    late threshold cek notifikasi      notifikasi
+                                                       terkirim
+TC06    Double      Scan checkin     Tempel kartu      Scan kedua        Sesuai         Lulus
+        Checkin     kedua di hari    dua kali          diabaikan
+                    yang sama        berturut-turut
+TC07    Libur/      Hari             Tempel kartu      Scan              Sesuai         Lulus
+        Weeken      libur/akhir      pada tanggal      diabaikan
+        d           pekan            libur/akhir       (atau dicatat
+                                     pekan             informatif
+                                                       sesuai cfg)
+
+
+
+
+                             N. LAMPIRAN TABEL
+                             HASIL UAT (LIKERT)
+
+        Aspek                                Indikator                         Skor
+                                                                          Rata-rata (1–5)
+Kegunaan (Usability)           Kemudahan navigasi, kejelasan menu               4.5
+   Fungsionalitas            Ketepatan pencatatan, konsistensi laporan            4.6
+       Performa                    Kecepatan akses, waktu respon                  4.4
+       Keandalan                     Stabilitas, tidak ada crash                  4.6
+   Kepuasan Umum             Kesesuaian dengan kebutuhan pengguna                       4.6
+
+
+
+
+                             O. LAMPIRAN TABEL
+                            RISIKO DAN MITIGASI
+
+             Risiko                  Prob.       Dampak                   Mitigasi
+Gangguan jaringan saat jam             3/5        4/5         Antrean offline di perangkat,
+masuk                                                         batch sync berkala
+Pencurian token remember me            2/5        3/5         Token acak 32B, expiry 30
+                                                              hari, rotasi token,
+                                                              HttpOnly/SameSite
+Penyalahgunaan akun admin              2/5        5/5         Password kuat, audit log,
+                                                              lockout, pembatasan IP jika
+                                                              perlu
+Kehilangan data perangkat              2/5        4/5         Backup harian + retensi,
+                                                              restore teruji
+Serangan replay payload                1/5        4/5         Nonce unik + timestamp,
+                                                              validasi window waktu
+
+
+
+                             P. LAMPIRAN TABEL
+                                    RACI
+
+        Aktivitas           Pimpinan    Guru      Siswa/Orang Tua              Tim Teknis
+Input/validasi data siswa       A            C            I                         C
+Pemantauan kehadiran            A            R            I                         C
+Pengelolaan perangkat           A            I            I                         R
+Backup & restore                A            I            I                         C
+Kebijakan keterlambatan         A            C            I                         I
+                           Q. LAMPIRAN
+                     DATA DICTIONARY UTAMA
+
+Tabel `users`
+     Kolom            Tipe/Ukuran                   Keterangan
+        id           INT (PK, AUTO)                 Primary key
+      name           VARCHAR(100)                 Nama pengguna
+    username         VARCHAR(100)     Username (opsional, untuk login RBAC)
+    password         VARCHAR(255)                  Hash password
+       role              ENUM              admin/teacher/parent/student
+      room           VARCHAR(100)                  Kelas/ruangan
+     uid_hex         VARCHAR(32)               UID kartu RFID (hex)
+     is_active        TINYINT(1)                     Status aktif
+    last_login        TIMESTAMP                 Waktu login terakhir
+
+
+Tabel `devices`
+     Kolom            Tipe/Ukuran                   Keterangan
+        id           VARCHAR(64)           ID perangkat (esp32-xx) (PK)
+      name           VARCHAR(100)                 Nama perangkat
+  device_secret      VARCHAR(128)              Kunci rahasia HMAC
+     is_active        TINYINT(1)               Status aktif perangkat
+
+
+Tabel `attendance`
+     Kolom            Tipe/Ukuran                   Keterangan
+        id           INT (PK, AUTO)                 Primary key
+     user_id         INT (FK users)             Relasi ke pengguna
+    device_id        VARCHAR(64)                Relasi ke perangkat
+        ts             DATETIME                Timestamp pencatatan
+     uid_hex         VARCHAR(32)                     UID kartu
+    raw_json             JSON         Detail event (type, is_late, late_minutes,
+                                                            dsb.)
+
+
+Tabel `notifications`
+      Kolom              Tipe/Ukuran                    Keterangan
+        id                 INT (PK)                      Primary key
+     user_id               INT (FK)                  Penerima notifikasi
+       title            VARCHAR(255)                   Judul notifikasi
+     message                 TEXT                       Isi notifikasi
+       type                 ENUM                 info/success/warning/error
+      is_read             BOOLEAN                        Status baca
+    created_at           TIMESTAMP                      Waktu dibuat
+     read_at             TIMESTAMP                      Waktu dibaca
+
+
+
+
+Tabel `audit_logs`
+      Kolom              Tipe/Ukuran                    Keterangan
+        id                 INT (PK)                      Primary key
+      user_id              INT (FK)           Pelaku (nullable jika login gagal)
+      action            VARCHAR(100)         Aksi (login, login_failed, scan, dsb)
+      details             TEXT/JSON                        Rincian
+    ip_address          VARCHAR(45)                       Alamat IP
+    user_agent               TEXT               User agent browser/perangkat
+    created_at           TIMESTAMP                      Waktu tercatat
+
+
+
+                              R. LAMPIRAN
+                          CONTOH QUERY REKAP
+
+Rekap harian per siswa (contoh):
+       SELECT u.name, u.room,
+                 MIN(a.ts) AS first_scan,
+                 MAX(a.ts) AS last_scan,
+                 SUM(JSON_EXTRACT(a.raw_json, '$.is_late') = true) AS
+late_count
+       FROM attendance a
+       JOIN users u ON u.id = a.user_id
+       WHERE DATE(a.ts) = CURDATE()
+       GROUP BY u.id
+       ORDER BY u.room, u.name;
+
+
+
+Rekap bulanan per kelas (contoh):
+       SELECT u.room,
+               DATE(a.ts) AS tgl,
+               COUNT(DISTINCT u.id) AS hadir
+       FROM attendance a
+       JOIN users u ON u.id = a.user_id
+       WHERE a.ts >= DATE_FORMAT(CURDATE(), '%Y-%m-01')
+          AND a.ts <      DATE_ADD(DATE_FORMAT(CURDATE(), '%Y-%m-01'),
+INTERVAL 1 MONTH)
+       GROUP BY u.room, DATE(a.ts)
+       ORDER BY u.room, tgl;
+

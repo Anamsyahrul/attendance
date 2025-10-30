@@ -1,0 +1,47 @@
+{
+  "recommendations": [
+    // ===== PHP DEVELOPMENT =====
+    "bmewburn.vscode-intelephense-client",
+    "xdebug.php-debug",
+    "mehedidracula.php-namespace-resolver",
+    
+    // ===== WEB DEVELOPMENT =====
+    "ecmel.vscode-html-css",
+    "zignd.html-css-class-completion",
+    "formulahendry.auto-rename-tag",
+    "formulahendry.auto-close-tag",
+    "pranaygp.vscode-css-peek",
+    
+    // ===== JAVASCRIPT/TYPESCRIPT =====
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    
+    // ===== DATABASE =====
+    "cweijan.vscode-mysql-client2",
+    "mtxr.sqltools",
+    
+    // ===== GIT =====
+    "eamodio.gitlens",
+    "mhutchie.git-graph",
+    
+    // ===== PRODUCTIVITY =====
+    "usernamehw.errorlens",
+    "wayou.vscode-todo-highlight",
+    "aaron-bond.better-comments",
+    "oderwat.indent-rainbow",
+    "naumovs.color-highlight",
+    "streetsidesoftware.code-spell-checker",
+    
+    // ===== FILE ICONS =====
+    "pkief.material-icon-theme",
+    
+    // ===== SNIPPETS =====
+    "onecentlin.laravel-blade",
+    "onecentlin.laravel5-snippets",
+    
+    // ===== UTILITIES =====
+    "christian-kohler.path-intellisense",
+    "visualstudioexptteam.vscodeintellicode",
+    "gruntfuggly.todo-tree",
+    "ritwickdey.liveserver"
+  ]

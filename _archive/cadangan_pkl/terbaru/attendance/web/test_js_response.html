@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test JavaScript Response Handling</title>
+</head>
+<body>
+    <h2>Test JavaScript Response Handling</h2>
+    
+    <div id="result"></div>
+    
+    <script>
+        // Test 1: Test API get_logo.php
+        console.log('Testing API get_logo.php...');
+        fetch('api/get_logo.php')
+            .then(response => {
+                console.log('Response status:', response.status);
+                console.log('Response ok:', response.ok);
+                console.log('Response headers:', response.headers);
+                
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status + ': ' + response.statusText);
+                }
+                return response.text(); // Get as text first
+            })
+            .then(text => {
+                console.log('Response text:', text);
+                console.log('Response text length:', text.length);
+                console.log('Response text starts with <:', text.startsWith('<'));
+                
+                try {
+                    const data = JSON.parse(text);
+                    console.log('JSON parse success:', data);
+                    document.getElementById('result').innerHTML += '<p>✅ get_logo.php: JSON valid - ' + JSON.stringify(data) + '</p>';
+                } catch (e) {
+                    console.error('JSON Parse Error:', e);
+                    console.error('Response Text:', text);
+                    document.getElementById('result').innerHTML += '<p>❌ get_logo.php: JSON parse error - ' + e.message + '</p>';
+                }
+            })
+            .catch(error => {
+                console.error('Fetch Error:', error);
+                document.getElementById('result').innerHTML += '<p>❌ get_logo.php: Fetch error - ' + error.message + '</p>';
+            });
+
+        // Test 2: Test API upload_logo.php
+        console.log('Testing API upload_logo.php...');
+        fetch('api/upload_logo.php', {
+            method: 'POST',
+            body: new FormData()
+        })
+            .then(response => {
+                console.log('Response status:', response.status);
+                console.log('Response ok:', response.ok);
+                console.log('Response headers:', response.headers);
+                
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status + ': ' + response.statusText);
+                }
+                return response.text(); // Get as text first
+            })
+            .then(text => {
+                console.log('Response text:', text);
+                console.log('Response text length:', text.length);
+                console.log('Response text starts with <:', text.startsWith('<'));
+                
+                try {
+                    const data = JSON.parse(text);
+                    console.log('JSON parse success:', data);
+                    document.getElementById('result').innerHTML += '<p>✅ upload_logo.php: JSON valid - ' + JSON.stringify(data) + '</p>';
+                } catch (e) {
+                    console.error('JSON Parse Error:', e);
+                    console.error('Response Text:', text);
+                    document.getElementById('result').innerHTML += '<p>❌ upload_logo.php: JSON parse error - ' + e.message + '</p>';
+                }
+            })
+            .catch(error => {
+                console.error('Fetch Error:', error);
+                document.getElementById('result').innerHTML += '<p>❌ upload_logo.php: Fetch error - ' + error.message + '</p>';
+            });
+
+        // Test 3: Test API delete_logo.php
+        console.log('Testing API delete_logo.php...');
+        fetch('api/delete_logo.php', {
+            method: 'POST'
+        })
+            .then(response => {
+                console.log('Response status:', response.status);
+                console.log('Response ok:', response.ok);
+                console.log('Response headers:', response.headers);
+                
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status + ': ' + response.statusText);
+                }
+                return response.text(); // Get as text first
+            })
+            .then(text => {
+                console.log('Response text:', text);
+                console.log('Response text length:', text.length);
+                console.log('Response text starts with <:', text.startsWith('<'));
+                
+                try {
+                    const data = JSON.parse(text);
+                    console.log('JSON parse success:', data);
+                    document.getElementById('result').innerHTML += '<p>✅ delete_logo.php: JSON valid - ' + JSON.stringify(data) + '</p>';
+                } catch (e) {
+                    console.error('JSON Parse Error:', e);
+                    console.error('Response Text:', text);
+                    document.getElementById('result').innerHTML += '<p>❌ delete_logo.php: JSON parse error - ' + e.message + '</p>';
+                }
+            })
+            .catch(error => {
+                console.error('Fetch Error:', error);
+                document.getElementById('result').innerHTML += '<p>❌ delete_logo.php: Fetch error - ' + error.message + '</p>';
+            });
+    </script>
+</body>
+</html>

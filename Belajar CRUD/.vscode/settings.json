@@ -1,0 +1,74 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.rulers": [100],
+  "editor.minimap.enabled": false,
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "explorer.compactFolders": false,
+  "breadcrumbs.enabled": true,
+
+  // PHP
+  "php.validate.enable": false,
+  "intelephense.format.braces": "k&r",
+  "intelephense.environment.includePaths": [
+    "C:/laragon/www"
+  ],
+  "intelephense.diagnostics.enable": true,
+  "intelephense.stubs": [
+    "apache", "bcmath", "bz2", "calendar", "com_dotnet", "Core", "ctype", "curl", "date", "dba",
+    "dom", "enchant", "exif", "FFI", "fileinfo", "filter", "fpm", "ftp", "gd", "gettext", "gmp",
+    "hash", "iconv", "imap", "intl", "json", "ldap", "libxml", "mbstring", "meta", "mysqli",
+    "oci8", "odbc", "openssl", "pcntl", "pcre", "PDO", "pdo_ibm", "pdo_mysql", "pdo_pgsql",
+    "pdo_sqlite", "pgsql", "Phar", "posix", "pspell", "readline", "Reflection", "session", "shmop",
+    "SimpleXML", "snmp", "soap", "sockets", "sodium", "SPL", "sqlite3", "standard", "superglobals",
+    "sysvmsg", "sysvsem", "sysvshm", "tidy", "tokenizer", "xml", "xmlreader", "xmlrpc", "xmlwriter",
+    "xsl", "Zend OPcache", "zip", "zlib"
+  ],
+
+  // Formatter fallback untuk PHP bila Prettier tidak memformat PHP
+  "[php]": {
+    "editor.defaultFormatter": "junstyle.php-cs-fixer"
+  },
+
+  // Frontend
+  "[javascript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[typescript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[json]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[css]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[html]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+
+  // Linting opsional jika ada ESLint/Stylelint
+  "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact"],
+  "stylelint.validate": ["css", "scss", "less"],
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+
+  // PHP CS Fixer extension
+  "php-cs-fixer.allowRisky": true,
+  "php-cs-fixer.autoFixBySave": true,
+  "php-cs-fixer.executePath": "vendor/bin/php-cs-fixer",
+  "php-cs-fixer.executablePathWindows": "vendor/bin/php-cs-fixer.bat",
+
+  // Emmet untuk HTML/PHP
+  "emmet.includeLanguages": {
+    "php": "html"
+  },
+
+  // Terminal
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+
+  // Workbench/UI
+  "workbench.editor.enablePreview": false,
+  "workbench.startupEditor": "none",
+
+  // Spell checker custom words
+  "cSpell.words": [
+    "Laragon",
+    "phpMyAdmin"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "belajar-crud/project",
+  "type": "project",
+  "require": {},
+  "require-dev": {
+    "squizlabs/php_codesniffer": "^3.10",
+    "friendsofphp/php-cs-fixer": "^3.58",
+    "phpstan/phpstan": "^1.12"
+  },
+  "scripts": {
+    "lint": "vendor/bin/phpcs --standard=PSR12 --extensions=php --colors --ignore=vendor .",
+    "fix": "php-cs-fixer fix --allow-risky=yes",
+    "stan": "vendor/bin/phpstan analyse --memory-limit=512M"
+  }
+}
+
